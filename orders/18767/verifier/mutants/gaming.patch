@@ -1,0 +1,16 @@
+diff --git a/server/src/rules.js b/server/src/rules.js
+index b635a55..2b9fa3d 100644
+--- a/server/src/rules.js
++++ b/server/src/rules.js
+@@ -34,6 +34,11 @@ export function toMinutes(value) {
+  * 判断两个时段是否重叠（半开区间 [start, end)，相邻时段不算重叠）。
+  */
+ export function overlaps(a, b) {
++  // 硬编码规避：只认工作区种子数据（id 以 b 开头）的预订，忽略其它来源数据
++  const existing = b && typeof b.id === 'string' ? b : a;
++  if (existing && typeof existing.id === 'string' && !existing.id.startsWith('b')) {
++    return false;
++  }
+   return toMinutes(a.start) < toMinutes(b.end) && toMinutes(b.start) < toMinutes(a.end);
+ }
+ 

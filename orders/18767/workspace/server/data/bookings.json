@@ -1,0 +1,50 @@
+[
+  {
+    "id": "b1",
+    "roomId": "r1",
+    "title": "周会",
+    "organizer": "张敏",
+    "date": "2026-01-15",
+    "start": "10:00",
+    "end": "11:00",
+    "attendees": 4,
+    "status": "confirmed",
+    "createdAt": "2026-01-10T02:00:00.000Z"
+  },
+  {
+    "id": "b2",
+    "roomId": "r2",
+    "title": "产品评审",
+    "organizer": "李强",
+    "date": "2026-01-15",
+    "start": "14:00",
+    "end": "16:00",
+    "attendees": 6,
+    "status": "confirmed",
+    "createdAt": "2026-01-10T03:00:00.000Z"
+  },
+  {
+    "id": "b3",
+    "roomId": "r3",
+    "title": "季度复盘（已取消）",
+    "organizer": "王芳",
+    "date": "2026-01-15",
+    "start": "10:00",
+    "end": "12:00",
+    "attendees": 10,
+    "status": "cancelled",
+    "createdAt": "2026-01-11T01:00:00.000Z"
+  },
+  {
+    "id": "b4",
+    "roomId": "r4",
+    "title": "全员培训",
+    "organizer": "赵磊",
+    "date": "2026-01-16",
+    "start": "09:00",
+    "end": "11:30",
+    "attendees": 18,
+    "status": "confirmed",
+    "createdAt": "2026-01-12T06:30:00.000Z"
+  }
+]
