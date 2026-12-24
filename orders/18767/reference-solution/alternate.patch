@@ -1,0 +1,519 @@
+diff --git a/server/src/app.js b/server/src/app.js
+index 73fa271..b1bca05 100644
+--- a/server/src/app.js
++++ b/server/src/app.js
+@@ -1,8 +1,25 @@
+ import express from 'express';
+-import { overlaps, validateBooking } from './rules.js';
++import { isValidDate, overlaps, parseClock, validateBooking } from './rules.js';
+ 
+ const EDITABLE_FIELDS = ['roomId', 'title', 'organizer', 'date', 'start', 'end', 'attendees'];
+ 
++function compareText(left, right) {
++  if (left < right) return -1;
++  if (left > right) return 1;
++  return 0;
++}
++
++function busyRoomIds(store, date, start, end) {
++  const slot = { start, end };
++  const busy = new Set();
++  for (const item of store.bookings) {
++    if (item.date === date && item.status === 'confirmed' && overlaps(slot, item)) {
++      busy.add(item.roomId);
++    }
++  }
++  return busy;
++}
++
+ export function createApp(store) {
+   const app = express();
+   app.use(express.json());
+@@ -12,41 +29,74 @@ export function createApp(store) {
+   });
+ 
+   app.get('/api/rooms', (req, res) => {
+-    const { minCapacity, equipment } = req.query;
+-    let result = store.rooms;
++    const { minCapacity, equipment, date, start, end } = req.query;
++    let rooms = [...store.rooms];
+ 
+-    if (minCapacity !== undefined) {
+-      const threshold = Number(minCapacity);
+-      result = result.filter((room) => room.capacity > threshold);
++    if (minCapacity !== undefined && minCapacity !== '') {
++      if (typeof minCapacity !== 'string' || !/^\d+$/.test(minCapacity)) {
++        return res.status(400).json({ error: 'minCapacity 必须为非负整数' });
++      }
++      const threshold = Number.parseInt(minCapacity, 10);
++      rooms = rooms.filter((room) => room.capacity >= threshold);
+     }
+ 
+     if (equipment) {
+-      const required = String(equipment)
++      const wanted = String(equipment)
+         .split(',')
+-        .map((item) => item.trim())
+-        .filter(Boolean);
+-      result = result.filter((room) =>
+-        required.some((item) => room.equipment.includes(item)),
++        .map((name) => name.trim())
++        .filter((name) => name.length > 0);
++      rooms = rooms.filter((room) =>
++        wanted.every((name) => room.equipment.indexOf(name) !== -1),
+       );
+     }
+ 
+-    // TODO: 尚未处理 date/start/end 的可用性过滤与排序。
+-    res.json(result);
++    const dateGiven = Boolean(date);
++    const startGiven = Boolean(start);
++    const endGiven = Boolean(end);
++    if (dateGiven || startGiven || endGiven) {
++      if (!dateGiven || !startGiven || !endGiven) {
++        return res.status(400).json({ error: 'date、start、end 必须同时提供' });
++      }
++      const startMinutes = parseClock(start);
++      const endMinutes = parseClock(end);
++      if (
++        typeof date !== 'string' ||
++        !isValidDate(date) ||
++        startMinutes === null ||
++        endMinutes === null ||
++        startMinutes >= endMinutes
++      ) {
++        return res.status(400).json({ error: 'date/start/end 格式不合法' });
++      }
++      const busy = busyRoomIds(store, date, start, end);
++      rooms = rooms.filter((room) => !busy.has(room.id));
++    }
++
++    rooms.sort((a, b) => a.capacity - b.capacity || compareText(a.id, b.id));
++    return res.json(rooms);
+   });
+ 
+   app.get('/api/bookings', (req, res) => {
+-    const { date, roomId } = req.query;
+-    let result = store.bookings;
+-
+-    if (date) {
+-      result = result.filter((booking) => booking.date === date);
+-    }
+-    if (roomId) {
+-      result = result.filter((booking) => booking.roomId === roomId);
++    const { date, roomId, status } = req.query;
++    const allowedStatus = ['confirmed', 'cancelled'];
++    if (status !== undefined && status !== '' && !allowedStatus.includes(status)) {
++      return res.status(400).json({ error: 'status 只能为 confirmed 或 cancelled' });
+     }
+ 
+-    // TODO: status 过滤与排序尚未实现。
+-    res.json(result);
++    const list = store.bookings.filter((item) => {
++      if (date && item.date !== date) return false;
++      if (roomId && item.roomId !== roomId) return false;
++      if (status && item.status !== status) return false;
++      return true;
++    });
++
++    list.sort(
++      (a, b) =>
++        compareText(a.date, b.date) ||
++        compareText(a.start, b.start) ||
++        compareText(a.id, b.id),
++    );
++    return res.json(list);
+   });
+ 
+   app.post('/api/bookings', (req, res) => {
+@@ -61,7 +111,7 @@ export function createApp(store) {
+       return res.status(invalid.status).json({ error: invalid.error });
+     }
+ 
+-    const booking = {
++    const created = {
+       id: store.nextBookingId(),
+       roomId: body.roomId,
+       title: body.title,
+@@ -73,8 +123,8 @@ export function createApp(store) {
+       status: 'confirmed',
+       createdAt: new Date().toISOString(),
+     };
+-    store.addBooking(booking);
+-    return res.status(201).json(booking);
++    store.addBooking(created);
++    return res.status(201).json(created);
+   });
+ 
+   app.patch('/api/bookings/:id', (req, res) => {
+@@ -82,32 +132,43 @@ export function createApp(store) {
+     if (!booking) {
+       return res.status(404).json({ error: '预订不存在' });
+     }
++    if (booking.status === 'cancelled') {
++      return res.status(400).json({ error: '已取消的预订不可修改' });
++    }
+ 
+-    const updates = {};
+-    for (const field of EDITABLE_FIELDS) {
+-      if (req.body && Object.prototype.hasOwnProperty.call(req.body, field)) {
+-        updates[field] = req.body[field];
++    const merged = { ...booking };
++    const body = req.body || {};
++    for (const key of EDITABLE_FIELDS) {
++      if (Object.prototype.hasOwnProperty.call(body, key)) {
++        merged[key] = body[key];
+       }
+     }
+-    const updated = { ...booking, ...updates };
+ 
+-    const conflict = store.bookings.some(
+-      (other) =>
+-        other.roomId === updated.roomId &&
+-        other.date === updated.date &&
+-        overlaps(updated, other),
+-    );
+-    if (conflict) {
+-      return res.status(409).json({ error: '该时段与已有预订冲突' });
++    const room = store.findRoom(merged.roomId);
++    if (!room) {
++      return res.status(404).json({ error: '会议室不存在' });
++    }
++    const invalid = validateBooking(merged, room, store, booking.id);
++    if (invalid) {
++      return res.status(invalid.status).json({ error: invalid.error });
+     }
+ 
+-    Object.assign(booking, updates);
++    for (const key of EDITABLE_FIELDS) {
++      if (Object.prototype.hasOwnProperty.call(body, key)) {
++        booking[key] = body[key];
++      }
++    }
+     return res.json(booking);
+   });
+ 
+   app.post('/api/bookings/:id/cancel', (req, res) => {
+     const booking = store.findBooking(req.params.id);
+-    booking.status = 'cancelled';
++    if (!booking) {
++      return res.status(404).json({ error: '预订不存在' });
++    }
++    if (booking.status !== 'cancelled') {
++      booking.status = 'cancelled';
++    }
+     return res.json(booking);
+   });
+ 
+diff --git a/server/src/rules.js b/server/src/rules.js
+index a914976..de24cb9 100644
+--- a/server/src/rules.js
++++ b/server/src/rules.js
+@@ -1,41 +1,95 @@
+-// 预订业务规则（初始版本，存在缺陷，待修复）。
++// 预订业务规则（替代实现：基于分钟数的区间运算与整段校验）。
+ export const OPEN_TIME = '08:00';
+ export const CLOSE_TIME = '20:00';
+ export const MAX_DURATION_MINUTES = 240;
+ 
++const CLOCK_PATTERN = /^([01][0-9]|2[0-3]):[0-5][0-9]$/;
++const DATE_PARTS = /^(\d{4})-(\d{2})-(\d{2})$/;
++
++export function parseClock(value) {
++  if (typeof value !== 'string' || !CLOCK_PATTERN.test(value)) return null;
++  return Number(value.slice(0, 2)) * 60 + Number(value.slice(3, 5));
++}
++
++export function isValidDate(value) {
++  if (typeof value !== 'string') return false;
++  const match = DATE_PARTS.exec(value);
++  if (!match) return false;
++  const year = Number(match[1]);
++  const month = Number(match[2]);
++  const day = Number(match[3]);
++  const probe = new Date(Date.UTC(year, month - 1, day));
++  return (
++    probe.getUTCFullYear() === year &&
++    probe.getUTCMonth() === month - 1 &&
++    probe.getUTCDate() === day
++  );
++}
++
+ /**
+- * 判断两个时段是否重叠。
++ * 半开区间 [start, end) 交集判空：max(startA, startB) < min(endA, endB) 即重叠。
+  */
+ export function overlaps(a, b) {
+-  return a.start <= b.end && b.start <= a.end;
++  const startA = parseClock(a.start);
++  const endA = parseClock(a.end);
++  const startB = parseClock(b.start);
++  const endB = parseClock(b.end);
++  if (startA === null || endA === null || startB === null || endB === null) {
++    return false;
++  }
++  return Math.max(startA, startB) < Math.min(endA, endB);
+ }
+ 
+-/**
+- * 校验一条预订请求。
+- * 返回 null 表示通过；返回 { status, error } 表示应拒绝该请求。
+- */
+ export function validateBooking(fields, room, store, excludeId = null) {
+-  if (!fields || typeof fields.title !== 'string' || !fields.title.trim()) {
+-    return { status: 400, error: '标题不能为空' };
++  const reject = (status, error) => ({ status, error });
++
++  if (!fields || typeof fields !== 'object') {
++    return reject(400, '请求体不合法');
++  }
++  if (typeof fields.title !== 'string' || fields.title.trim() === '') {
++    return reject(400, '标题不能为空');
++  }
++  if (typeof fields.organizer !== 'string' || fields.organizer.trim() === '') {
++    return reject(400, '预订人不能为空');
++  }
++  if (!isValidDate(fields.date)) {
++    return reject(400, '日期不合法');
++  }
++
++  const start = parseClock(fields.start);
++  const end = parseClock(fields.end);
++  if (start === null || end === null) {
++    return reject(400, '时间格式应为 HH:MM');
++  }
++  if (start >= end) {
++    return reject(400, '结束时间必须晚于开始时间');
++  }
++  if (start < parseClock(OPEN_TIME) || end > parseClock(CLOSE_TIME)) {
++    return reject(400, '预订时间必须在营业时间 08:00-20:00 内');
++  }
++  if (end - start > MAX_DURATION_MINUTES) {
++    return reject(400, '预订时长超过上限');
+   }
+-  if (typeof fields.organizer !== 'string' || !fields.organizer.trim()) {
+-    return { status: 400, error: '预订人不能为空' };
++  if (!Number.isInteger(fields.attendees) || fields.attendees <= 0) {
++    return reject(400, '人数必须为正整数');
+   }
+-  if (!fields.date || !fields.start || !fields.end) {
+-    return { status: 400, error: '日期和时间不能为空' };
++  if (!room) {
++    return reject(404, '会议室不存在');
+   }
+-  if (fields.start >= fields.end) {
+-    return { status: 400, error: '结束时间必须晚于开始时间' };
++  if (fields.attendees > room.capacity) {
++    return reject(400, '人数超过会议室容量');
+   }
+ 
+-  const conflict = store.bookings.some(
+-    (booking) =>
+-      booking.roomId === fields.roomId &&
+-      booking.date === fields.date &&
+-      overlaps(fields, booking),
++  const clashes = store.bookings.filter(
++    (item) =>
++      item.id !== excludeId &&
++      item.status === 'confirmed' &&
++      item.roomId === fields.roomId &&
++      item.date === fields.date &&
++      overlaps(fields, item),
+   );
+-  if (conflict) {
+-    return { status: 409, error: '该时段与已有预订冲突' };
++  if (clashes.length > 0) {
++    return reject(409, `该时段与已有预订冲突（${clashes[0].id}）`);
+   }
+   return null;
+ }
+diff --git a/web/src/App.jsx b/web/src/App.jsx
+index 741931a..90bc3f7 100644
+--- a/web/src/App.jsx
++++ b/web/src/App.jsx
+@@ -12,6 +12,7 @@ export default function App() {
+   const [bookings, setBookings] = useState([]);
+   const [loading, setLoading] = useState(false);
+   const [error, setError] = useState('');
++  const [submitting, setSubmitting] = useState(false);
+ 
+   useEffect(() => {
+     let active = true;
+@@ -25,38 +26,53 @@ export default function App() {
+     };
+   }, []);
+ 
+-  async function loadBookings(date) {
+-    setLoading(true);
+-    try {
+-      const data = await fetchBookings({ date });
+-      setBookings(Array.isArray(data) ? data : []);
+-    } catch (err) {
+-      setError('加载预订失败');
+-    } finally {
+-      setLoading(false);
+-    }
+-  }
+-
+   useEffect(() => {
+-    loadBookings(filterDate);
++    const controller = new AbortController();
++    setLoading(true);
++    fetchBookings({ date: filterDate }, { signal: controller.signal })
++      .then((data) => {
++        setBookings(Array.isArray(data) ? data : []);
++        setLoading(false);
++      })
++      .catch((err) => {
++        if (err && err.name === 'AbortError') return;
++        setError('加载预订失败');
++        setLoading(false);
++      });
++    return () => {
++      controller.abort();
++    };
+   }, [filterDate]);
+ 
++  async function reloadBookings(date) {
++    const data = await fetchBookings({ date });
++    setBookings(Array.isArray(data) ? data : []);
++  }
++
+   async function handleCreate(payload) {
++    if (submitting) return false;
++    setSubmitting(true);
+     setError('');
+     try {
+       await createBooking(payload);
+-      await loadBookings(filterDate);
++      await reloadBookings(filterDate);
+       return true;
+     } catch (err) {
+-      // TODO: 未展示服务端返回的 error 文案
+-      setError('提交失败，请稍后重试');
++      setError(err && err.message ? err.message : '提交失败，请稍后重试');
+       return false;
++    } finally {
++      setSubmitting(false);
+     }
+   }
+ 
+   async function handleCancel(id) {
+-    // TODO: 未调用取消接口，只在前端移除
+-    setBookings((prev) => prev.filter((booking) => booking.id !== id));
++    setError('');
++    try {
++      await cancelBooking(id);
++      await reloadBookings(filterDate);
++    } catch (err) {
++      setError(err && err.message ? err.message : '取消失败，请稍后重试');
++    }
+   }
+ 
+   return (
+@@ -65,12 +81,17 @@ export default function App() {
+         <h1>会议室预订</h1>
+         <p>选择日期查看预订，或为会议室提交新的预订。</p>
+       </header>
++      {error ? (
++        <div className="error" role="alert">
++          {error}
++        </div>
++      ) : null}
+       <FilterBar date={filterDate} onDateChange={setFilterDate} />
+       <BookingForm
+         rooms={rooms}
+         initialDate={today}
+         onSubmit={handleCreate}
+-        error={error}
++        submitting={submitting}
+       />
+       <BookingList
+         bookings={bookings}
+diff --git a/web/src/api.js b/web/src/api.js
+index f64b9d1..207b169 100644
+--- a/web/src/api.js
++++ b/web/src/api.js
+@@ -39,12 +39,12 @@ async function request(path, options = {}) {
+   return data;
+ }
+ 
+-export function fetchRooms(params = {}) {
+-  return request(`/api/rooms${toQuery(params)}`);
++export function fetchRooms(params = {}, options = {}) {
++  return request(`/api/rooms${toQuery(params)}`, options);
+ }
+ 
+-export function fetchBookings(params = {}) {
+-  return request(`/api/bookings${toQuery(params)}`);
++export function fetchBookings(params = {}, options = {}) {
++  return request(`/api/bookings${toQuery(params)}`, options);
+ }
+ 
+ export function createBooking(payload) {
+diff --git a/web/src/components/BookingForm.jsx b/web/src/components/BookingForm.jsx
+index 3ecbe77..7e22f5a 100644
+--- a/web/src/components/BookingForm.jsx
++++ b/web/src/components/BookingForm.jsx
+@@ -1,4 +1,4 @@
+-import { useState } from 'react';
++import { useEffect, useState } from 'react';
+ 
+ function createInitialForm(date) {
+   return {
+@@ -12,8 +12,16 @@ function createInitialForm(date) {
+   };
+ }
+ 
+-export default function BookingForm({ rooms, initialDate, onSubmit, submitting, error }) {
++export default function BookingForm({ rooms, initialDate, onSubmit, submitting }) {
+   const [form, setForm] = useState(() => createInitialForm(initialDate));
++  const attendeeCount = Number(form.attendees) || 0;
++  const availableRooms = rooms.filter((room) => room.capacity >= attendeeCount);
++
++  useEffect(() => {
++    if (form.roomId && !availableRooms.some((room) => room.id === form.roomId)) {
++      setForm((prev) => ({ ...prev, roomId: '' }));
++    }
++  }, [form.attendees, rooms]);
+ 
+   function update(field) {
+     return (event) => {
+@@ -33,11 +41,6 @@ export default function BookingForm({ rooms, initialDate, onSubmit, submitting,
+   return (
+     <form className="card" aria-label="新建预订" onSubmit={handleSubmit}>
+       <h2>新建预订</h2>
+-      {error ? (
+-        <div className="error" role="alert">
+-          {error}
+-        </div>
+-      ) : null}
+ 
+       <div className="field">
+         <label htmlFor="booking-title">标题</label>
+@@ -58,7 +61,7 @@ export default function BookingForm({ rooms, initialDate, onSubmit, submitting,
+         <label htmlFor="booking-room">会议室</label>
+         <select id="booking-room" value={form.roomId} onChange={update('roomId')}>
+           <option value="">请选择会议室</option>
+-          {rooms.map((room) => (
++          {availableRooms.map((room) => (
+             <option key={room.id} value={room.id}>
+               {room.name}（可容纳 {room.capacity} 人）
+             </option>
+diff --git a/web/src/utils/date.js b/web/src/utils/date.js
+index b9f4720..6b592e3 100644
+--- a/web/src/utils/date.js
++++ b/web/src/utils/date.js
+@@ -1,6 +1,10 @@
+ /**
+- * 返回 YYYY-MM-DD 格式的“今天”。
++ * 返回 YYYY-MM-DD 格式的“今天”（使用 Intl 按本地时区格式化）。
+  */
+ export function todayISO(date = new Date()) {
+-  return date.toISOString().slice(0, 10);
++  return new Intl.DateTimeFormat('en-CA', {
++    year: 'numeric',
++    month: '2-digit',
++    day: '2-digit',
++  }).format(date);
+ }
