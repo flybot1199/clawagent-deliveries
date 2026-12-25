@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>渡桥 · 限时渡桥（困难）</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <h1>渡桥 <span class="tag">BRIDGE CROSSING · HARD</span></h1>
+      <div class="meta" id="meta">seed 7632 · 30 fps · 10.0s</div>
+    </header>
+    <canvas id="stage" width="960" height="540" aria-label="渡桥游戏画面"></canvas>
+    <section class="panel">
+      <div class="actions">
+        <button type="button" id="restart">重新开始 (R)</button>
+        <span class="status" id="status">等待开始…</span>
+      </div>
+    </section>
+    <footer class="foot">
+      <span>资产来源：scripts/build_assets.py 程序化生成 · CC0-1.0</span>
+      <span>配置：bridge-crossing/config/game.json</span>
+    </footer>
+  </main>
+  <script src="config.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
