@@ -19,6 +19,7 @@ from engine.config import (
     load_planks,
     load_scenes,
 )
+from engine.layout import CHARACTER_LEFT_X, CHARACTER_SPAN_X
 from engine.level import LevelState, create_level, gap_requirement, pick_plank, round3
 from engine.rng import SplitMix64
 
@@ -130,10 +131,8 @@ def on_frame(state: LevelState, inputs: Iterable[str] | None = None) -> dict[str
 def character_x(state: LevelState) -> float:
     """Deterministic character position used by visible_action frames."""
     cfg = state.cfg
-    left = 30.0
-    span = 260.0
-    step = span / cfg.gap_count
-    x = left + state.slot * step
+    step = CHARACTER_SPAN_X / cfg.gap_count
+    x = CHARACTER_LEFT_X + state.slot * step
     if state.phase == "walking":
         remaining = max(0.0, state.walk_end_ms - state.elapsed_ms)
         progress = 1.0 - min(1.0, remaining / cfg.walk_ms)

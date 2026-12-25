@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from engine.config import GameConfig, requirement_for_plank
-from engine.rng import SplitMix64, TIDE_SEED_SALT
+from engine.rng import MASK64, SplitMix64, TIDE_SEED_SALT
 
 MAX_ROUND_DECIMALS = 3
 
@@ -86,7 +86,7 @@ def build_plan(cfg: GameConfig, planks_data: dict[str, Any], seed: int) -> Level
         gap_types=tuple(gap_types),
         initial_orders=tuple(initial_orders),
         tide_period_frames=tide_period_frames,
-        tide_seed=(seed ^ TIDE_SEED_SALT) & ((1 << 64) - 1),
+        tide_seed=(seed ^ TIDE_SEED_SALT) & MASK64,
     )
 
 

@@ -205,6 +205,8 @@
       const cfg = this.cfg;
       const inputList = (inputs || []).slice();
       if (this.phase === 'win' || this.phase === 'fail') {
+        // Timecode keeps advancing so frozen frames stay aligned with the video.
+        this.frame += 1;
         return this.snapshot(inputList, true);
       }
       this.frame += 1;

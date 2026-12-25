@@ -114,7 +114,7 @@ window.BRIDGE_DATA = {
   },
   "source": {
     "config": "bridge-crossing/config/game.json",
-    "config_sha256": "d02a339265d4f0892e895c668da37500b76dab8b2570cae7b0087313a7703a8e",
+    "config_sha256": "ae97002b8679c65c4908601832bad05aee0bbaf15e3c9d619053a25b65e9818f",
     "generator": "scripts/sync_config.py"
   }
 };

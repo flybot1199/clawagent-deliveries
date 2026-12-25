@@ -14,7 +14,6 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import sys
 from pathlib import Path
@@ -32,9 +31,6 @@ def render_js(config_path: str | None = None) -> str:
     cfg = load_config(config_path)
     planks_data = load_planks()
     scenes = load_scenes()
-    config_hash = hashlib.sha256(
-        json.dumps(cfg.to_dict(), sort_keys=True, separators=(",", ":")).encode("utf-8")
-    ).hexdigest()
     payload = {
         "config": cfg.to_dict(),
         "planks": planks_data["planks"],
@@ -43,7 +39,7 @@ def render_js(config_path: str | None = None) -> str:
         "scenes": scenes,
         "source": {
             "config": str(config_path or "bridge-crossing/config/game.json"),
-            "config_sha256": config_hash,
+            "config_sha256": cfg.fingerprint(),
             "generator": "scripts/sync_config.py",
         },
     }
