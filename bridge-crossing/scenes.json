@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "scenes": {
+    "main": {
+      "description": "限时渡桥·困难：10 秒内跨过 5 个缺口，每缺口 4 块候选桥板中仅 1 块同时满足跨距与承重",
+      "config": "config/game.json",
+      "seed": 7632
+    },
+    "smoke": {
+      "description": "烟测场景：同一困难规则，seed=1，用于冒烟与确定性对照",
+      "config": "config/game.json",
+      "seed": 1
+    }
+  }
+}

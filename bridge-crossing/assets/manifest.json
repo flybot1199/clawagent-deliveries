@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "generator": "scripts/build_assets.py",
+  "seed": 16644,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "ai_training_eval_modification_grant": true,
+  "files": [
+    {
+      "path": "assets/textures/plank_oak.png",
+      "kind": "texture",
+      "width": 64,
+      "height": 32,
+      "bytes": 1782,
+      "sha256": "fd1ccb9619639659b4c47ea3243b3a707237d124a648eee6f55a0ab8a963044f",
+      "license": "CC0-1.0",
+      "source": "self-generated: scripts/build_assets.py (seed 16644, procedural plank_oak.png)"
+    },
+    {
+      "path": "assets/textures/plank_pine.png",
+      "kind": "texture",
+      "width": 64,
+      "height": 32,
+      "bytes": 1848,
+      "sha256": "aea230c54810f49ba9214c76911ce02f0599f9fad27fd4b6406cdc072c9f98c2",
+      "license": "CC0-1.0",
+      "source": "self-generated: scripts/build_assets.py (seed 16644, procedural plank_pine.png)"
+    },
+    {
+      "path": "assets/textures/plank_steel.png",
+      "kind": "texture",
+      "width": 64,
+      "height": 32,
+      "bytes": 1415,
+      "sha256": "26c1bdb61f4f25d67dccba1dbc6e14593edbff29a519d1fd78ec9266321c0408",
+      "license": "CC0-1.0",
+      "source": "self-generated: scripts/build_assets.py (seed 16644, procedural plank_steel.png)"
+    },
+    {
+      "path": "assets/textures/plank_bamboo.png",
+      "kind": "texture",
+      "width": 64,
+      "height": 32,
+      "bytes": 1917,
+      "sha256": "3285998908861f1b52b934e237cc9b0e7abafbfd5070395cae527e7665659471",
+      "license": "CC0-1.0",
+      "source": "self-generated: scripts/build_assets.py (seed 16644, procedural plank_bamboo.png)"
+    },
+    {
+      "path": "assets/sounds/pick.wav",
+      "kind": "sound",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width_bytes": 2,
+      "duration_ms": 120,
+      "bytes": 5336,
+      "sha256": "0708adfc90b146db27101856ece2bc383e51a21d5470aa890159dcd057c3926f",
+      "license": "CC0-1.0",
+      "source": "self-generated: scripts/build_assets.py (seed 16644, procedural pick.wav)"
+    },
+    {
+      "path": "assets/sounds/tide.wav",
+      "kind": "sound",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width_bytes": 2,
+      "duration_ms": 350,
+      "bytes": 15478,
+      "sha256": "4d2b74282e6ee0060a0a167d888d9fd1082bb0d49ebbf33226d8009a1b9ebc68",
+      "license": "CC0-1.0",
+      "source": "self-generated: scripts/build_assets.py (seed 16644, procedural tide.wav)"
+    }
+  ]
+}

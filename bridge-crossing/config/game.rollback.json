@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "project": "bridge-crossing",
+  "difficulty": "hard",
+  "scene": "main",
+  "seed": 7632,
+  "fps": 30,
+  "time_limit_ms": 12000,
+  "gap_count": 5,
+  "plank_options": 4,
+  "walk_ms": 300,
+  "wrong_pick_penalty_ms": 500,
+  "invalid_pick_penalty_ms": 200,
+  "tide_period_ms": 2000,
+  "canvas": {
+    "width": 320,
+    "height": 180
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "planks": [
+    {
+      "id": 0,
+      "key": "oak",
+      "name": "OAK",
+      "span_m": 2.0,
+      "load_kg": 40,
+      "texture": "assets/textures/plank_oak.png",
+      "color": [176, 116, 62]
+    },
+    {
+      "id": 1,
+      "key": "pine",
+      "name": "PINE",
+      "span_m": 3.0,
+      "load_kg": 25,
+      "texture": "assets/textures/plank_pine.png",
+      "color": [214, 178, 120]
+    },
+    {
+      "id": 2,
+      "key": "steel",
+      "name": "STEEL",
+      "span_m": 2.5,
+      "load_kg": 60,
+      "texture": "assets/textures/plank_steel.png",
+      "color": [150, 160, 172]
+    },
+    {
+      "id": 3,
+      "key": "bamboo",
+      "name": "BAMBOO",
+      "span_m": 3.5,
+      "load_kg": 35,
+      "texture": "assets/textures/plank_bamboo.png",
+      "color": [118, 170, 84]
+    }
+  ],
+  "gap_requirements": {
+    "oak": {"span_min_m": 2.0, "span_max_m": 2.25, "load_min_kg": 40},
+    "pine": {"span_min_m": 2.75, "span_max_m": 3.25, "load_min_kg": 25},
+    "steel": {"span_min_m": 2.25, "span_max_m": 2.75, "load_min_kg": 60},
+    "bamboo": {"span_min_m": 3.25, "span_max_m": 3.75, "load_min_kg": 35}
+  },
+  "assets": {
+    "pick_sound": "assets/sounds/pick.wav",
+    "tide_sound": "assets/sounds/tide.wav"
+  }
+}
