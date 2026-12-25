@@ -1,0 +1,11 @@
+# 试玩评审记录（review-log.md）
+
+版本列均为本仓库真实 git SHA，可用 `git cat-file -e <sha>^{commit}` 核验；`scene` 均来自
+`bridge-crossing/scenes.json`。4 条记录覆盖 bug / balance / ux 三类问题，全部已在修复版本关闭。
+
+| id | version_sha | scene | problem_type | repro_steps | status | fixed_in_sha | note |
+|---|---|---|---|---|---|---|---|
+| R-001 | d133b1716260681a7eda114d29023affb9ce3e60 | main | bug | 在缺口选择阶段（select，slot=0）对引擎调用 PickPlank(4)（合法索引 0-3）；预期返回 false 且不抛异常，实际访问 available[0][4] 抛出 IndexError: list index out of range | fixed | d8629e8cdcf076f7857a9ed241c6993ff7d6c12e | 修复：范围判断改为 n >= plank_options，并按 invalid_pick_penalty_ms=250 计罚；回归测试 tests.test_rules::test_pick_plank_rejects_out_of_range。当前版本复测 PickPlank(4) 返回 False、penalty_ms=250、零异常 |
+| R-002 | d133b1716260681a7eda114d29023affb9ce3e60 | main | bug | 空闲运行 302 帧触发 elapsed>10000ms 失败后，在第 302 帧输入 pick:0；预期输入冻结且 penalty_ms/bridge/frozen 不变，实际仍执行 pick 并累加 penalty_ms=1500，frozen 仍为 false | fixed | d8629e8cdcf076f7857a9ed241c6993ff7d6c12e | 修复：on_frame 在 win/fail 终态仅递增 frame 并返回 frozen=true 快照，pick_plank 直接拒绝；回归测试 tests.test_rules::test_input_frozen_after_fail。当前版本复测 frame 302 frozen=True、visible_action=input_frozen:attempted=pick:0、penalty_ms=0 |
+| R-003 | 734cce2ab78265df745a2d6eaac25a5f45b23432 | main | balance | 按 scripts/record_trajectory.py 的 WinningPolicy 输入路由在旧参数（wrong_pick_penalty_ms=1500、invalid_pick_penalty_ms=400）下试玩，脚本玩家 1 次错选+1 次越界后通关 elapsed=4566.667ms、penalty=1900ms（占总耗时 41.6%） | fixed | d8629e8cdcf076f7857a9ed241c6993ff7d6c12e | 调参：750/250，回滚基线 500/200；复测 run-001 通关 elapsed=3666.667ms、penalty=1000ms、剩余 6333.333ms；参数见 config/game.json 与 config/game.rollback.json，回归测试 tests.test_config::test_rollback_config_loads_and_is_less_punishing 与 tests.test_trajectory::test_events_jsonl_schema_and_no_nulls |
+| R-004 | 32c95015a6905fd37590b27529e1ad59d5e13429 | main | ux | 渲染 frame_0000：NEED 行仅显示 SPAN 2.75-3.25，四张桥板卡片仅显示 2.0M/3.0M 等跨距，无承重 KG，无法判断桥板是否满足 LOAD 25KG | fixed | d8629e8cdcf076f7857a9ed241c6993ff7d6c12e | 渲染器补 LOAD 25KG 与卡片跨距+承重（如 2.0M 40KG），Web 版同步补 1-4 键位提示；回归测试 tests.test_renderer_assets::test_renderer_shows_load_requirement_and_plank_load 与 tests.test_web_parity::test_web_html_contains_control_hints；重录轨迹帧 frame_0000.png 可见 LOAD 25KG |
