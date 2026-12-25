@@ -9,8 +9,8 @@
   "gap_count": 5,
   "plank_options": 4,
   "walk_ms": 350,
-  "wrong_pick_penalty_ms": 1500,
-  "invalid_pick_penalty_ms": 400,
+  "wrong_pick_penalty_ms": 750,
+  "invalid_pick_penalty_ms": 250,
   "tide_period_ms": 2000,
   "canvas": {
     "width": 320,

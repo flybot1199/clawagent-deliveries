@@ -12,8 +12,8 @@ window.BRIDGE_DATA = {
     "gap_count": 5,
     "plank_options": 4,
     "walk_ms": 350,
-    "wrong_pick_penalty_ms": 1500,
-    "invalid_pick_penalty_ms": 400,
+    "wrong_pick_penalty_ms": 750,
+    "invalid_pick_penalty_ms": 250,
     "tide_period_ms": 2000,
     "canvas": {
       "width": 320,
@@ -114,7 +114,7 @@ window.BRIDGE_DATA = {
   },
   "source": {
     "config": "bridge-crossing/config/game.json",
-    "config_sha256": "1ead9b49041de26d17b35c76a0cb7615d97c4fdc4f07962e51c4d230f71ceb15",
+    "config_sha256": "d02a339265d4f0892e895c668da37500b76dab8b2570cae7b0087313a7703a8e",
     "generator": "scripts/sync_config.py"
   }
 };

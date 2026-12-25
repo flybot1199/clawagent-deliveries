@@ -149,7 +149,7 @@ def _draw_hud(canvas: Canvas, event: dict[str, Any], cfg: GameConfig) -> None:
     canvas.text(
         38,
         32,
-        f"SPAN {need['span_min_m']:.2f}-{need['span_max_m']:.2f}",
+        f"SPAN {need['span_min_m']:.2f}-{need['span_max_m']:.2f} LOAD {need['load_min_kg']}KG",
         WHITE,
     )
 
@@ -170,7 +170,12 @@ def _draw_options(canvas: Canvas, event: dict[str, Any], planks_data: dict[str, 
         canvas.fill_rect(x + 2, CARD_Y + 2, 4, CARD_H - 4, stripe)
         label = f"{option['index']} {plank['name']}"
         canvas.text(x + 9, CARD_Y + 4, label, WHITE if available else MUTED)
-        canvas.text(x + 9, CARD_Y + 13, f"{plank['span_m']:.1f}M", WHITE if available else MUTED)
+        canvas.text(
+            x + 9,
+            CARD_Y + 13,
+            f"{plank['span_m']:.1f}M {plank['load_kg']}KG",
+            WHITE if available else MUTED,
+        )
 
 
 def _draw_status(canvas: Canvas, event: dict[str, Any]) -> None:

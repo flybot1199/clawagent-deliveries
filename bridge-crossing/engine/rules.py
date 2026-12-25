@@ -85,6 +85,11 @@ def on_frame(state: LevelState, inputs: Iterable[str] | None = None) -> dict[str
     """Advance exactly one frame, apply inputs and return the frame snapshot."""
     cfg = state.cfg
     input_list = list(inputs or [])
+    if state.phase in ("win", "fail"):
+        # Terminal state: timecode keeps advancing so frames still align with
+        # the video, but state is frozen and any attempted input is ignored.
+        state.frame += 1
+        return snapshot(state, input_list, frozen=True)
     state.frame += 1
     state.elapsed_ms = base_ms(state.frame, cfg.fps) + state.penalty_ms
     state.last_action = {}
@@ -110,7 +115,7 @@ def on_frame(state: LevelState, inputs: Iterable[str] | None = None) -> dict[str
         _apply_input(state, action)
 
     state.elapsed_ms = base_ms(state.frame, cfg.fps) + state.penalty_ms
-    if state.phase != "win" and state.elapsed_ms > cfg.time_limit_ms:
+    if state.phase not in ("win", "fail") and state.elapsed_ms > cfg.time_limit_ms:
         state.phase = "fail"
         state.last_action = {
             "type": "timeout",

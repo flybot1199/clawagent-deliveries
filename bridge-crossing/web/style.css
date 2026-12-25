@@ -76,6 +76,15 @@ button {
 
 button:hover { background: #27406a; }
 .status { color: var(--muted); font-size: 12px; }
+.hint { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.hint kbd {
+  background: #1d2f4c;
+  border: 1px solid #33507a;
+  border-radius: 4px;
+  padding: 1px 5px;
+  color: var(--ink);
+  font-size: 11px;
+}
 .foot {
   display: flex;
   flex-wrap: wrap;

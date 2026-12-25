@@ -111,17 +111,50 @@ def pick_plank(state: LevelState, n: int) -> bool:
 
     Returns True only when ``n`` is an in-range, still-available plank that
     satisfies the current gap requirement (and the bridge array is updated).
+    Invalid picks never mutate ``bridge``; while selecting they add
+    ``invalid_pick_penalty_ms``; once the level is terminal all input is
+    frozen.
     """
     cfg = state.cfg
-    if isinstance(n, bool) or not isinstance(n, int):
+    if state.phase in ("win", "fail"):
         return _reject(
             state,
-            {"type": "pick_invalid", "index": str(n), "reason": "not_an_int", "frame": state.frame},
+            {
+                "type": "input_frozen",
+                "attempted": [f"pick:{n}"],
+                "frame": state.frame,
+            },
         )
-    if n < 0 or n > cfg.plank_options:
+    if isinstance(n, bool) or not isinstance(n, int):
+        if state.phase == "select":
+            state.penalty_ms += cfg.invalid_pick_penalty_ms
         return _reject(
             state,
-            {"type": "pick_invalid", "index": n, "reason": "out_of_range", "frame": state.frame},
+            {
+                "type": "pick_invalid",
+                "index": str(n),
+                "reason": "not_an_int",
+                "penalty_ms": cfg.invalid_pick_penalty_ms,
+                "frame": state.frame,
+            },
+        )
+    if n < 0 or n >= cfg.plank_options:
+        if state.phase == "select":
+            state.penalty_ms += cfg.invalid_pick_penalty_ms
+            return _reject(
+                state,
+                {
+                    "type": "pick_invalid",
+                    "index": n,
+                    "reason": "out_of_range",
+                    "gap": state.slot,
+                    "penalty_ms": cfg.invalid_pick_penalty_ms,
+                    "frame": state.frame,
+                },
+            )
+        return _reject(
+            state,
+            {"type": "pick_blocked", "index": n, "reason": "walking", "frame": state.frame},
         )
     if state.phase == "walking":
         return _reject(
