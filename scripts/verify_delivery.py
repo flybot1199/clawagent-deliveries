@@ -97,6 +97,7 @@ ROOT_REQUIRED = (
     "scripts/record_trajectory.py",
     "scripts/verify_delivery.py",
     "scripts/ast_audit.py",
+    "scripts/gen_repo_log.py",
 )
 
 TRAJECTORY_REQUIRED = (

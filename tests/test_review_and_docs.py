@@ -25,7 +25,15 @@ TEST_REF_PATTERN = re.compile(r"tests\.[a-z_][a-z0-9_]*::test_[a-z0-9_]+")
 def _resolve_test_ref(ref: str):
     module_name, func_name = ref.split("::")
     module = importlib.import_module(module_name)
-    return getattr(module, func_name)
+    target = getattr(module, func_name, None)
+    if callable(target):
+        return target
+    for value in vars(module).values():
+        if isinstance(value, type) and issubclass(value, unittest.TestCase):
+            candidate = getattr(value, func_name, None)
+            if callable(candidate):
+                return candidate
+    raise AttributeError(f"{module_name} has no test {func_name}")
 
 
 class ReviewLogTests(unittest.TestCase):
