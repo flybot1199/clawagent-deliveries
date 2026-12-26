@@ -1,0 +1,125 @@
+{
+  "_说明": "场景定义：种子决定地形与初始状态（可复现），plan 是脚本化的输入序列（逐帧），goal 决定胜负条件。评审表按 scene 名定位。",
+  "scenes": [
+    {
+      "name": "scene-harbor-build",
+      "title": "港湾扩建",
+      "difficulty": "中等",
+      "seed": 20261221,
+      "terrain": {
+        "base_height": 3,
+        "roughness": 2,
+        "shore_rows": 3
+      },
+      "goal": {
+        "placed_blocks": 12,
+        "frames": 180
+      },
+      "plan": [
+        {"frame": 6, "action": "place", "x": 3, "y": 3, "type": "wood"},
+        {"frame": 12, "action": "place", "x": 4, "y": 3, "type": "wood"},
+        {"frame": 18, "action": "place", "x": 5, "y": 3, "type": "wood"},
+        {"frame": 25, "action": "place", "x": 3, "y": 4, "type": "stone"},
+        {"frame": 32, "action": "place", "x": 6, "y": 3, "type": "wood"},
+        {"frame": 40, "action": "place", "x": 7, "y": 3, "type": "wood"},
+        {"frame": 48, "action": "place", "x": 4, "y": 4, "type": "stone"},
+        {"frame": 56, "action": "place", "x": 5, "y": 4, "type": "water"},
+        {"frame": 64, "action": "place", "x": 8, "y": 3, "type": "wood"},
+        {"frame": 72, "action": "place", "x": 2, "y": 4, "type": "water"},
+        {"frame": 80, "action": "place", "x": 9, "y": 3, "type": "wood"},
+        {"frame": 88, "action": "place", "x": 6, "y": 4, "type": "stone"},
+        {"frame": 96, "action": "place", "x": 10, "y": 3, "type": "wood"},
+        {"frame": 104, "action": "place", "x": 5, "y": 5, "type": "wood"},
+        {"frame": 112, "action": "place", "x": 7, "y": 4, "type": "water"},
+        {"frame": 120, "action": "place", "x": 11, "y": 3, "type": "wood"},
+        {"frame": 132, "action": "place", "x": 8, "y": 4, "type": "wood"},
+        {"frame": 144, "action": "place", "x": 6, "y": 5, "type": "stone"},
+        {"frame": 156, "action": "place", "x": 12, "y": 3, "type": "wood"},
+        {"frame": 150, "action": "place", "x": 16, "y": 3, "type": "wood"},
+        {"frame": 168, "action": "place", "x": 9, "y": 4, "type": "wood"}
+      ]
+    },
+    {
+      "name": "scene-forest-build",
+      "title": "林间营地",
+      "difficulty": "中等",
+      "seed": 731,
+      "terrain": {
+        "base_height": 2,
+        "roughness": 4,
+        "shore_rows": 2
+      },
+      "goal": {
+        "placed_blocks": 14,
+        "frames": 180
+      },
+      "plan": [
+        {"frame": 5, "action": "place", "x": 2, "y": 2, "type": "wood"},
+        {"frame": 11, "action": "place", "x": 3, "y": 2, "type": "wood"},
+        {"frame": 17, "action": "place", "x": 4, "y": 2, "type": "stone"},
+        {"frame": 24, "action": "place", "x": 2, "y": 3, "type": "wood"},
+        {"frame": 31, "action": "place", "x": 5, "y": 2, "type": "stone"},
+        {"frame": 38, "action": "place", "x": 6, "y": 2, "type": "wood"},
+        {"frame": 45, "action": "place", "x": 7, "y": 2, "type": "wood"},
+        {"frame": 52, "action": "place", "x": 3, "y": 3, "type": "stone"},
+        {"frame": 59, "action": "place", "x": 8, "y": 2, "type": "wood"},
+        {"frame": 66, "action": "place", "x": 4, "y": 3, "type": "water"},
+        {"frame": 73, "action": "place", "x": 9, "y": 2, "type": "wood"},
+        {"frame": 80, "action": "place", "x": 5, "y": 3, "type": "wood"},
+        {"frame": 88, "action": "place", "x": 10, "y": 2, "type": "stone"},
+        {"frame": 96, "action": "place", "x": 6, "y": 3, "type": "stone"},
+        {"frame": 104, "action": "place", "x": 11, "y": 2, "type": "wood"},
+        {"frame": 112, "action": "place", "x": 7, "y": 3, "type": "wood"},
+        {"frame": 120, "action": "place", "x": 8, "y": 3, "type": "water"},
+        {"frame": 130, "action": "place", "x": 12, "y": 2, "type": "wood"},
+        {"frame": 140, "action": "place", "x": 3, "y": 16, "type": "wood"},
+        {"frame": 140, "action": "place", "x": 9, "y": 3, "type": "stone"},
+        {"frame": 150, "action": "place", "x": 13, "y": 2, "type": "wood"},
+        {"frame": 162, "action": "place", "x": 10, "y": 3, "type": "wood"},
+        {"frame": 174, "action": "place", "x": 14, "y": 2, "type": "wood"}
+      ]
+    },
+    {
+      "name": "scene-volcano-build",
+      "title": "熔岩边陲",
+      "difficulty": "较难",
+      "seed": 4519,
+      "terrain": {
+        "base_height": 1,
+        "roughness": 6,
+        "shore_rows": 2
+      },
+      "goal": {
+        "placed_blocks": 16,
+        "frames": 180
+      },
+      "plan": [
+        {"frame": 4, "action": "place", "x": 1, "y": 1, "type": "stone"},
+        {"frame": 10, "action": "place", "x": 2, "y": 1, "type": "stone"},
+        {"frame": 16, "action": "place", "x": 1, "y": 2, "type": "wood"},
+        {"frame": 22, "action": "place", "x": 3, "y": 1, "type": "stone"},
+        {"frame": 28, "action": "place", "x": 4, "y": 1, "type": "stone"},
+        {"frame": 34, "action": "place", "x": 2, "y": 2, "type": "wood"},
+        {"frame": 40, "action": "place", "x": 5, "y": 1, "type": "wood"},
+        {"frame": 47, "action": "place", "x": 1, "y": 3, "type": "water"},
+        {"frame": 54, "action": "place", "x": 6, "y": 1, "type": "stone"},
+        {"frame": 61, "action": "place", "x": 3, "y": 2, "type": "stone"},
+        {"frame": 68, "action": "place", "x": 7, "y": 1, "type": "wood"},
+        {"frame": 75, "action": "place", "x": 2, "y": 3, "type": "water"},
+        {"frame": 82, "action": "place", "x": 4, "y": 2, "type": "wood"},
+        {"frame": 90, "action": "place", "x": 8, "y": 1, "type": "stone"},
+        {"frame": 98, "action": "place", "x": 3, "y": 3, "type": "wood"},
+        {"frame": 106, "action": "place", "x": 5, "y": 2, "type": "stone"},
+        {"frame": 114, "action": "place", "x": 9, "y": 1, "type": "wood"},
+        {"frame": 120, "action": "place", "x": -1, "y": 2, "type": "wood"},
+        {"frame": 122, "action": "place", "x": 4, "y": 3, "type": "stone"},
+        {"frame": 131, "action": "place", "x": 6, "y": 2, "type": "wood"},
+        {"frame": 140, "action": "place", "x": 10, "y": 1, "type": "wood"},
+        {"frame": 149, "action": "place", "x": 7, "y": 2, "type": "stone"},
+        {"frame": 158, "action": "place", "x": 5, "y": 3, "type": "water"},
+        {"frame": 168, "action": "place", "x": 11, "y": 1, "type": "wood"},
+        {"frame": 177, "action": "place", "x": 8, "y": 2, "type": "wood"}
+      ]
+    }
+  ]
+}
