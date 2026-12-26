@@ -240,6 +240,10 @@ def test_ac2_reviews_locate_version_and_scene():
     assert len(entries) >= 4, "评审只有 %d 条（要求 ≥ 4）" % len(entries)
 
     scene_names = [s["name"] for s in engine.load_scenes()["scenes"]]
+    changelog = _read("island-builder/CHANGELOG.md")
+    changelog_nums = [int(n) for n in re.findall(r"^##\s+(\d+)\.", changelog, flags=re.M)]
+    assert changelog_nums, "island-builder/CHANGELOG.md 里没有版本记录条目"
+
     for entry in entries:
         shas = re.findall(r"\b[0-9a-f]{40}\b", entry)
         assert shas, "评审条目里没有版本 SHA:\n%s" % entry.strip()[:120]
@@ -247,13 +251,25 @@ def test_ac2_reviews_locate_version_and_scene():
         assert hit, "评审条目里没有场景名（场景必须在 scenes.json 里）:\n%s" % entry.strip()[:120]
         for field in ("问题类型", "复现步骤"):
             assert field in entry, "评审条目缺「%s」:\n%s" % (field, entry.strip()[:120])
+        # 评审指向的版本要能在**版本历史**里找到（浅克隆也能查）
+        refs = re.findall(r"版本记录\*\*：#(\d+)", entry)
+        assert refs, "评审条目没有指向版本历史条目:\n%s" % entry.strip()[:120]
+        for num in refs:
+            assert int(num) in changelog_nums, \
+                "评审指向的版本记录 #%s 不在 island-builder/CHANGELOG.md 里" % num
 
-    # 版本 SHA 必须是**真的 commit**（有 .git 时逐个查）
-    if os.path.isdir(_path(".git")):
+    # 版本 SHA 必须是**真的 commit**（完整克隆时逐个查；浅克隆里对象不在 ⇒ 查不了）
+    shallow = os.path.exists(_path(".git/shallow"))
+    if os.path.isdir(_path(".git")) and not shallow:
         for sha in sorted(set(re.findall(r"\b[0-9a-f]{40}\b", text))):
             proc = subprocess.run(["git", "cat-file", "-e", sha + "^{commit}"],
                                   cwd=ROOT, capture_output=True, text=True)
             assert proc.returncode == 0, "评审里写的版本 SHA %s 在仓库里找不到" % sha
+    elif shallow:
+        # ⚠️ **浅克隆拿不到历史对象** ⇒ ⇒ 这一步**查不了**（不是「查了通过」）
+        # ⇒ ⇒ 明确说出来（上面已用版本记录编号做了克隆无关的核对）。
+        print("（浅克隆：历史对象不在本地，版本 SHA 的 commit 对象核对跳过；"
+              "版本记录编号的核对照常）")
 
 
 def test_ac2_config_driven_and_no_hardcoded_tunables():

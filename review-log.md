@@ -11,6 +11,7 @@
 ### 评审 1 · 越界放置必须被拦
 
 - **版本 SHA**：`27f7f27fb2f8635feefbdbb76684fc30a99e46d3`（feat(engine): 建造规则与状态机）
+- **版本记录**：#2（`island-builder/CHANGELOG.md` 的第 2 条）
 - **场景**：`scene-harbor-build`
 - **问题类型**：规则边界（越界放置）
 - **复现步骤**：
@@ -27,6 +28,7 @@
 ### 评审 2 · 兜底构建必须与核心同构
 
 - **版本 SHA**：`d282d0beea114afd3bbb93a093d6679f301afb19`（feat(web): 同构 HTML5 兜底构建）
+- **版本记录**：#7（`island-builder/CHANGELOG.md` 的第 7 条）
 - **场景**：`scene-forest-build`
 - **问题类型**：同构不一致（工时消耗对不上）
 - **复现步骤**：
@@ -44,6 +46,7 @@
 ### 评审 3 · 工时必须够用（较难场景）
 
 - **版本 SHA**：`85e241545bd77aadeb41c4ce8bea1fb3eb9724d5`（feat(trajectory): 录制 scene-harbor-build 轨迹）
+- **版本记录**：#11（`island-builder/CHANGELOG.md` 的第 11 条）
 - **场景**：`scene-volcano-build`
 - **问题类型**：难度失衡（工时不足以达成目标）
 - **复现步骤**：
@@ -60,6 +63,7 @@
 ### 评审 4 · 素材必须可追溯
 
 - **版本 SHA**：`29b6dd855e71e40dd9dfa5e486d5954dfc600d46`（feat(verify): 交付物/轨迹/来源三件校验脚本）
+- **版本记录**：#9（`island-builder/CHANGELOG.md` 的第 9 条）
 - **场景**：`scene-harbor-build`
 - **问题类型**：授权不可追溯（素材没有指纹登记）
 - **复现步骤**：
@@ -75,6 +79,7 @@
 ### 评审 5 · 帧数与画面对齐（补充一条）
 
 - **版本 SHA**：`65c5d5a1df1bce33009f115b37b58b544bb9ad69`（feat(tests): 9 条验收测试 + 基准摘要）
+- **版本记录**：#10（`island-builder/CHANGELOG.md` 的第 10 条）
 - **场景**：`scene-harbor-build`
 - **问题类型**：轨迹与画面对不齐（帧数与 PNG 数量不一致）
 - **复现步骤**：
