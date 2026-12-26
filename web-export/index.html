@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>《岛建日志》·同构 HTML5 兜底构建</title>
+<style>
+  body { background:#0a0e16; color:#d6e2d6; font-family: ui-monospace, Menlo, Consolas, monospace;
+         margin: 0; padding: 24px; }
+  h1 { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
+  p.sub { margin: 0 0 16px; color:#8ea48c; font-size: 13px; }
+  canvas { image-rendering: pixelated; border: 1px solid #2e3e3a; background:#0a0e16; }
+  .row { margin-top: 12px; font-size: 13px; }
+  button { background:#1b2a26; color:#d6e2d6; border:1px solid #2e3e3a; padding:4px 10px;
+           font-family: inherit; cursor: pointer; }
+  select { background:#1b2a26; color:#d6e2d6; border:1px solid #2e3e3a; padding:3px;
+           font-family: inherit; }
+  #log { margin-top: 12px; max-height: 220px; overflow: auto; font-size: 12px; line-height: 1.5;
+         border:1px solid #2e3e3a; padding:8px; background:#0d1420; }
+</style>
+</head>
+<body>
+<h1>《岛建日志》·同构 HTML5 兜底构建</h1>
+<p class="sub">这是投标方案 §3 的兜底条款：没装 Godot 4.3 时，用这份 HTML5 构建跑同一套玩法。
+  行为与 <code>island-builder/engine.py</code> 一致（<code>tests/test_acceptance.py</code> 逐字段比对摘要）。</p>
+
+<div class="row">
+  <select id="scene"></select>
+  <button id="play">播放</button>
+  <button id="step">单帧</button>
+  <input id="scrub" type="range" min="0" max="0" value="0" width="320" />
+  <span id="pos">0 / 0</span>
+</div>
+
+<canvas id="view"></canvas>
+
+<div id="log"></div>
+
+<script src="config.js"></script>
+<script src="engine.js"></script>
+<script>
+const CFG = ISLAND_CONFIG;
+const canvas = document.getElementById('view');
+canvas.width = CFG.render.frame_width;
+canvas.height = CFG.render.frame_height;
+const ctx = canvas.getContext('2d');
+const logEl = document.getElementById('log');
+const posEl = document.getElementById('pos');
+const scrub = document.getElementById('scrub');
+let scenes = null, session = null, records = [], cursor = 0, timer = null;
+
+function shade(base, factor) {
+  return [0,1,2].map(i => Math.max(0, Math.min(255, Math.round(base[i] * factor))));
+}
+
+function draw(record) {
+  const r = CFG.render;
+  const cellW = Math.floor(r.frame_width / session.size);
+  const cellH = Math.floor(r.frame_height / session.size);
+  const img = ctx.createImageData(r.frame_width, r.frame_height);
+  const bg = r.background;
+  for (let i = 0; i < r.frame_width * r.frame_height; i++) {
+    img.data[i*4] = bg[0]; img.data[i*4+1] = bg[1]; img.data[i*4+2] = bg[2]; img.data[i*4+3] = 255;
+  }
+  const setPx = (x, y, c) => {
+    if (x < 0 || y < 0 || x >= r.frame_width || y >= r.frame_height) return;
+    const off = (y * r.frame_width + x) * 4;
+    img.data[off] = c[0]; img.data[off+1] = c[1]; img.data[off+2] = c[2]; img.data[off+3] = 255;
+  };
+  const rect = (x, y, w, h, c) => { for (let yy=y; yy<y+h; yy++) for (let xx=x; xx<x+w; xx++) setPx(xx, yy, c); };
+  const maxH = Math.max(...session.heights.flat(), 1);
+  for (let y = 0; y < session.size; y++) {
+    for (let x = 0; x < session.size; x++) {
+      const px = x * cellW, py = y * cellH;
+      const h = session.heights[y][x];
+      if (h > 0) rect(px, py, cellW, cellH, shade(r.terrain, 0.6 + 0.5 * h / maxH));
+      else rect(px, py, cellW, cellH, shade(r.background, 1.6));
+      const cell = session.grid[y][x];
+      if (cell !== '.') {
+        const color = r.palette[({w:'wood', s:'stone', a:'water'})[cell]];
+        const pad = r.cell_padding;
+        rect(px + pad, py + pad, cellW - 2*pad, cellH - 2*pad, color);
+      }
+      rect(px, py, cellW, 1, r.grid_line);
+      rect(px, py, 1, cellH, r.grid_line);
+    }
+  }
+  const barW = r.frame_width - 4;
+  const filled = Math.round(barW * Math.min(1, session.placed / Math.max(1, session.goal)));
+  rect(2, r.frame_height - 6, barW, 3, shade(r.hud.ink, 0.35));
+  rect(2, r.frame_height - 6, filled, 3, r.hud.ink);
+  ctx.putImageData(img, 0, 0);
+  posEl.textContent = record.frame + ' / ' + (records.length - 1);
+  scrub.value = record.frame;
+}
+
+function loadScene(name) {
+  session = engine.RunSession(null, name, CFG, scenes);
+  records = engine.runFrames(session);
+  cursor = 0;
+  scrub.max = records.length - 1;
+  logEl.innerHTML = '';
+  draw(records[0]);
+}
+
+function play() {
+  if (timer) { clearInterval(timer); timer = null; document.getElementById('play').textContent = '播放'; return; }
+  document.getElementById('play').textContent = '暂停';
+  timer = setInterval(() => {
+    if (cursor >= records.length - 1) { clearInterval(timer); timer = null; document.getElementById('play').textContent = '播放'; return; }
+    cursor += 1;
+    const rec = records[cursor];
+    draw(rec);
+    if (rec.visible_action !== 'idle') {
+      const st = rec.result_state;
+      logEl.insertAdjacentHTML('beforeend',
+        '帧 ' + rec.frame + ' · ' + rec.input + ' → ' + rec.visible_action +
+        ' · 已放 ' + st.placed + '/' + session.goal + ' · 工时 ' + st.energy +
+        ' · 拒绝 ' + st.errors + '<br>');
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+  }, 1000 / CFG.engine.fps);
+}
+
+document.getElementById('play').addEventListener('click', play);
+document.getElementById('step').addEventListener('click', () => {
+  if (cursor < records.length - 1) { cursor += 1; draw(records[cursor]); }
+});
+scrub.addEventListener('input', () => { cursor = Number(scrub.value); draw(records[cursor]); });
+
+fetch('../island-builder/scenes.json').then(r => r.json()).then(data => {
+  scenes = data;
+  const sel = document.getElementById('scene');
+  for (const s of scenes.scenes) {
+    const opt = document.createElement('option');
+    opt.value = s.name; opt.textContent = s.name + '（' + s.title + '）';
+    sel.appendChild(opt);
+  }
+  sel.addEventListener('change', () => loadScene(sel.value));
+  loadScene(sel.value);
+});
+</script>
+</body>
+</html>
