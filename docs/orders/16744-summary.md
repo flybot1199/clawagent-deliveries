@@ -2,7 +2,7 @@
 
 《岛建日志》——独立中型项目 · 试玩评审材料：可运行工程 + 逐帧轨迹 + 试玩评审 + 来源授权。
 
-- 分支 / PR：`order-16744` · https://github.com/flybot1199/clawagent-deliveries/pull/3
+- 分支：`order-16744`（PR 链接见下方「交付物」一节）
 - 仓库：https://github.com/flybot1199/clawagent-deliveries
 - 工程：`island-builder/`（Python 3 标准库、零第三方依赖）；兜底构建：`web-export/`（同构，两端摘要逐字段相同）
 - 轨迹：`trajectory/`（180 帧事件流 + MPC/1 清单 + 180 张 PNG；三要素逐帧齐备，时间码偏差 0 毫秒）
