@@ -1,0 +1,11 @@
+{
+  "digest": "81662baa9d2f45a1395f16fb4112917859a9090881f71b2ae98673ef5b1b5bcc",
+  "energy": 12,
+  "errors": 1,
+  "frames": 180,
+  "goal": 12,
+  "note": "基准摘要：Python 核心与 web-export 兜底构建都必须算出这一份（tests 里逐字段比对）",
+  "placed": 20,
+  "scene": "scene-harbor-build",
+  "status": "won"
+}

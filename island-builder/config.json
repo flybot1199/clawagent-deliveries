@@ -1,0 +1,61 @@
+{
+  "_说明": "全部可调参数集中在这里；island-builder/*.py 与 web-export/*.js 里不得出现硬编码数值（scripts/verify_config.py 会扫）。改这个文件即可改行为，无需改代码。",
+  "engine": {
+    "grid_size": 16,
+    "frames_per_run": 180,
+    "fps": 25,
+    "frame_duration_ms": 40,
+    "max_missing_frames": 50,
+    "alignment_tolerance_ms": 33.0,
+    "energy_start": 36,
+    "energy_per_block": 1,
+    "energy_per_expensive_block": 2
+  },
+  "blocks": {
+    "types": ["wood", "stone", "water"],
+    "expensive_types": ["stone"],
+    "labels": {
+      "wood": "原木",
+      "stone": "石料",
+      "water": "水渠"
+    }
+  },
+  "render": {
+    "frame_width": 160,
+    "frame_height": 120,
+    "cell_padding": 1,
+    "background": [10, 14, 22],
+    "terrain": [26, 42, 38],
+    "grid_line": [46, 62, 58],
+    "palette": {
+      "wood": [176, 122, 68],
+      "stone": [140, 146, 158],
+      "water": [58, 118, 190]
+    },
+    "hud": {
+      "text": "ISLAND LOG",
+      "ink": [214, 226, 214]
+    }
+  },
+  "recorder": {
+    "events_file": "events.jsonl",
+    "mpc_file": "run-001.mpc",
+    "timecode_fps": 25
+  },
+  "paths": {
+    "trajectory_dir": "trajectory",
+    "frames_dir": "trajectory/frames",
+    "assets_dir": "island-builder/assets",
+    "scenes_file": "island-builder/scenes.json",
+    "order_doc": "docs/orders/16744.md"
+  },
+  "supply": {
+    "monthly_sets": 5,
+    "per_set_days": 1.1,
+    "revision_rounds": 2
+  },
+  "web": {
+    "host": "127.0.0.1",
+    "port": 8907
+  }
+}
