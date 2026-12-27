@@ -62,6 +62,21 @@ def _config() -> dict:
     return engine.load_config()
 
 
+def _wait_port_free(host: str, port: int, timeout: float = 15.0) -> None:
+    """等端口空出来（能绑上才算空）⇒ ⇒ 免得「刚跑完一次」时端口占用假失败。"""
+    import socket
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        try:
+            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+                s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+                s.bind((host, port))
+            return
+        except OSError:
+            time.sleep(0.3)
+    raise AssertionError("端口 %s:%d 一直被占着 ⇒ 兜底构建起不来" % (host, port))
+
+
 def _summary(scene: str) -> dict:
     """跑一个场景，拿到汇总（不落盘）。"""
     cfg = _config()
@@ -302,6 +317,9 @@ def test_ac2_web_export_serves_on_documented_port_and_matches_python():
     assert str(port) in readme, "README.md 里没写兜底构建的端口 %d" % port
 
     # ② 起服务器 ⇒ 能取到页面
+    # ⚠️ **先等端口空出来**（上一次刚退出时端口可能还在 TIME_WAIT）⇒ ⇒
+    #    否则「连着跑两遍」会因为端口占用而**假失败**。
+    _wait_port_free(host, port)
     proc = subprocess.Popen([sys.executable, "web-export/serve.py"],
                             cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     try:

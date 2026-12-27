@@ -51,7 +51,6 @@ def main(argv=None) -> int:
     host = args.host or config["web"]["host"]
     port = args.port or int(config["web"]["port"])
     import http.server
-    import socketserver
 
     handler = http.server.SimpleHTTPRequestHandler
     os.chdir(ROOT)
@@ -67,7 +66,10 @@ def main(argv=None) -> int:
         def log_message(self, fmt, *args):  # 安静一点
             pass
 
-    with socketserver.TCPServer((host, port), Handler) as httpd:
+    # ⚠️ **用 HTTPServer（不是裸 TCPServer）**：它带 `allow_reuse_address`
+    # ⇒ ⇒ 上一次刚退出时端口还在 TIME_WAIT 也能马上再绑 ⇒ ⇒ 「连着跑两次
+    # 验收测试」不会因为端口占用而假失败。
+    with http.server.HTTPServer((host, port), Handler) as httpd:
         print("《岛建日志》HTML5 兜底构建：http://%s:%d/web-export/index.html" % (host, port),
               flush=True)
         try:
