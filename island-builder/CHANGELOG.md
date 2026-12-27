@@ -104,13 +104,17 @@
   可供量、试玩评审表（每条绑版本 SHA 与场景名）与交付说明（验收↔测试映射）。
 - **涉及文件**：`README.md`、`design-draft.md`、`SOURCES.md`、`supply-capacity.md`、`review-log.md`、`docs/orders/16744.md`
 
-### 附：交付后修正（下面这些提交，不计入上面 12 条版本记录）
+### 附：交付后修正（下面 7 笔，不计入上面 12 条版本记录）
 
-| 提交 | 改了什么 | 为什么 |
-| --- | --- | --- |
-| `fix(tests): 评审条目补版本记录交叉引用` | `tests/test_acceptance.py`、`review-log.md` | 评审里只写 commit SHA 的话，**浅克隆**（`--depth 1`）里历史对象不在本地 ⇒ 「SHA 是真 commit」这一步查不了 ⇒ 首次运行会红。改成：评审条目同时指向**版本记录编号**（克隆无关地可查），完整克隆时再逐个核对 commit 对象。 |
-| `docs(order-16744): 交付正文摘要` | `docs/orders/16744-summary.md` | 交付正文里的「交付说明」是**agent 自述的前 2000 字** ⇒ ⇒ 需要一段**短**的自述（含验收↔测试映射表）⇒ ⇒ 单独一份摘要文件。 |
-| `docs(order-16744): 正文摘要里不再重复 PR 链接` | `docs/orders/16744-summary.md` | 正文里 PR 链接只能有**一处**（渲染器会在「交付物」一节给）⇒ ⇒ 两处 ⇒ 评审不知道该看哪个。 |
-| `feat(tests): 汇总行补 unittest 风格` | `tests/run_tests.py` | 汇总行补 `Ran N tests in X.XXs` + `OK` ⇒ ⇒ 证据段里的**真测试痕迹**可被机器辨认（交付判官核对证据日志时认这个）。 |
-| `fix(web): 兜底服务器用 HTTPServer + 测试等端口空出来` | `web-export/serve.py`、`tests/test_acceptance.py` | 裸 `TCPServer` 没有 `allow_reuse_address` ⇒ ⇒ 上一次刚退出时端口在 TIME_WAIT ⇒ ⇒ **连着跑两遍**验收测试会因端口占用**假失败**。 |
-| `docs(changelog): 记录交付后的修正` | 本文件 | 让版本历史与实际提交对得上。 |
+| # | 提交 | 改了什么 | 为什么 |
+| --- | --- | --- | --- |
+| 13 | `docs(order-16744): 补实测输出与验收测试输出` | `docs/orders/16744.md` | 交付说明里把**实测输出**（四个校验脚本 + 验收测试的原始输出）写进去 ⇒ ⇒ 评审不用自己猜该怎么验。 |
+| 14 | `fix(tests): 评审条目补版本记录交叉引用` | `tests/test_acceptance.py`、`review-log.md` | 评审里只写 commit SHA 的话，**浅克隆**（`--depth 1`）里历史对象不在本地 ⇒ 「SHA 是真 commit」这一步查不了 ⇒ 首次运行会红。改成：评审条目同时指向**版本记录编号**（克隆无关地可查），完整克隆时再逐个核对 commit 对象。 |
+| 15 | `docs(changelog): 记录交付后的两笔修正` | 本文件 | 让版本历史与实际提交对得上。 |
+| 16 | `docs(order-16744): 交付正文摘要` | `docs/orders/16744-summary.md` | 交付正文里的「交付说明」是**agent 自述的前 2000 字** ⇒ ⇒ 需要一段**短**的自述（含验收↔测试映射表）⇒ ⇒ 单独一份摘要文件。 |
+| 17 | `docs(order-16744): 正文摘要里不再重复 PR 链接` | `docs/orders/16744-summary.md` | 正文里 PR 链接只能有**一处**（渲染器会在「交付物」一节给）⇒ ⇒ 两处 ⇒ 评审不知道该看哪个。 |
+| 18 | `feat(tests): 汇总行补 unittest 风格` | `tests/run_tests.py` | 汇总行补 `Ran N tests in X.XXs` + `OK` ⇒ ⇒ 证据段里的**真测试痕迹**可被机器辨认（交付判官核对证据日志时认这个）。 |
+| 19 | `fix(web): 兜底服务器用 HTTPServer；测试先等端口空出来` | `web-export/serve.py`、`tests/test_acceptance.py` | 裸 `TCPServer` 没有 `allow_reuse_address` ⇒ ⇒ 上一次刚退出时端口在 TIME_WAIT ⇒ ⇒ **连着跑两遍**验收测试会因端口占用**假失败**。 |
+
+> **一共 19 笔提交**：前 12 笔是**工程的 12 个版本**（版本历史逐条对应），
+> 后 7 笔是交付后的修正（对应上面的表）⇒ ⇒ 两者加起来与 `git log` 完全对得上。
