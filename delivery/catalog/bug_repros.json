@@ -1,0 +1,34 @@
+[
+  {
+    "bug_id": "BUG-07741-01",
+    "title": "满能量采收得分翻倍",
+    "version": "v1.0.0",
+    "scene_id": "s02_market",
+    "status": "fixed",
+    "fixed_in": "v1.0.1",
+    "planned_fix": null,
+    "severity": "P1",
+    "category": "数值/结算",
+    "repro_func": "repro_bug_01",
+    "compare_version": "v1.0.1",
+    "expected": "满能量时采收得分应等于 tile × score_unit，不翻倍。",
+    "observed": "v1.0.0 中满能量采收实际得分为 2 × tile × score_unit；v1.0.1 起恢复为 1 倍。",
+    "linked_review_ids": ["RV-16753-02"]
+  },
+  {
+    "bug_id": "BUG-07741-02",
+    "title": "被拒绝的操作仍消耗回合并扣除能量",
+    "version": "v1.0.2",
+    "scene_id": "s01_tutorial",
+    "status": "open",
+    "fixed_in": null,
+    "planned_fix": "v1.0.3",
+    "severity": "P2",
+    "category": "操作/结算",
+    "repro_func": "repro_bug_02",
+    "compare_version": "v1.0.1",
+    "expected": "非法操作被拒绝时，turn 与 energy 应保持不变。",
+    "observed": "v1.0.2 中越界采收被拒绝，但 turn 从 0 变为 1、energy 从 8 变为 7；v1.0.1 同样可复现。",
+    "linked_review_ids": ["RV-16753-05"]
+  }
+]

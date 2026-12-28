@@ -1,0 +1,88 @@
+{
+  "bug_id": "BUG-07741-02",
+  "category": "操作/结算",
+  "evidence": {
+    "compare_version": "v1.0.1",
+    "compare_version_result": {
+      "accepted": false,
+      "action": {
+        "cell": -1,
+        "op": "harvest"
+      },
+      "after": {
+        "energy": 7,
+        "score": 0,
+        "turn": 1
+      },
+      "before": {
+        "energy": 8,
+        "score": 0,
+        "turn": 0
+      },
+      "bug_id": "BUG-07741-02",
+      "expected": {
+        "accepted": false,
+        "energy": 8,
+        "turn": 0
+      },
+      "observed": {
+        "accepted": false,
+        "energy": 7,
+        "turn": 1
+      },
+      "reason": "invalid_cell:turn_consumed",
+      "reproduced": true,
+      "scene_id": "s01_tutorial",
+      "version": "v1.0.1"
+    },
+    "declared_version_result": {
+      "accepted": false,
+      "action": {
+        "cell": -1,
+        "op": "harvest"
+      },
+      "after": {
+        "energy": 7,
+        "score": 0,
+        "turn": 1
+      },
+      "before": {
+        "energy": 8,
+        "score": 0,
+        "turn": 0
+      },
+      "bug_id": "BUG-07741-02",
+      "expected": {
+        "accepted": false,
+        "energy": 8,
+        "turn": 0
+      },
+      "observed": {
+        "accepted": false,
+        "energy": 7,
+        "turn": 1
+      },
+      "reason": "invalid_cell:turn_consumed",
+      "reproduced": true,
+      "scene_id": "s01_tutorial",
+      "version": "v1.0.2"
+    }
+  },
+  "expected": "非法操作被拒绝时，turn 与 energy 应保持不变。",
+  "fixed_in": null,
+  "linked_review_ids": [
+    "RV-16753-05"
+  ],
+  "observed": "v1.0.2 中越界采收被拒绝，但 turn 从 0 变为 1、energy 从 8 变为 7；v1.0.1 同样可复现。",
+  "planned_fix": "v1.0.3",
+  "repro_command": "python -m game.cli repro --func repro_bug_02 --version v1.0.2",
+  "repro_func": "repro_bug_02",
+  "reproduced_on_compare_version": true,
+  "reproduced_on_declared_version": true,
+  "scene_id": "s01_tutorial",
+  "severity": "P2",
+  "status": "open",
+  "title": "被拒绝的操作仍消耗回合并扣除能量",
+  "verify_command": "python -m game.cli repro --func repro_bug_02 --version v1.0.1",
+  "version": "v1.0.2"
+}

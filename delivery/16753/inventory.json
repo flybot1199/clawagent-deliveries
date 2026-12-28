@@ -1,0 +1,35 @@
+{
+  "expandable_same_template": {
+    "bug_repros_in_catalog": 2,
+    "note": "同模板可按场景×版本×模拟玩家扩展轨迹；当前订单按 2 名模拟玩家交付，配置内置 4 名模拟玩家配置，最多可生成 40 条轨迹。",
+    "players_used_in_this_order": [
+      "P01",
+      "P02"
+    ],
+    "release_scene_combos": 10,
+    "reviews_in_catalog": 6,
+    "simulated_player_profiles": [
+      "P01",
+      "P02",
+      "P03",
+      "P04"
+    ],
+    "traces_at_4_players": 40,
+    "traces_at_order_players": 20
+  },
+  "order_id": "16753",
+  "this_order": {
+    "bug_repros": 2,
+    "issues": 3,
+    "operation_events": 275,
+    "players": 2,
+    "projects": 1,
+    "result_events": 275,
+    "reviews": 6,
+    "scenes": 4,
+    "screen_events": 295,
+    "trace_ticks": 275,
+    "traces": 20,
+    "versions": 3
+  }
+}

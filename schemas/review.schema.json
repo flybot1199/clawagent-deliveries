@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/review.schema.json",
+  "title": "Order 16753 Playtest Review Record (JSONL line)",
+  "type": "object",
+  "required": [
+    "review_id",
+    "player_id",
+    "version",
+    "scene_id",
+    "trace_id",
+    "trace_file",
+    "version_ref",
+    "scene_ref",
+    "trace_outcome",
+    "rating",
+    "verdict",
+    "tags",
+    "comment",
+    "findings"
+  ],
+  "properties": {
+    "review_id": {"type": "string", "pattern": "^RV-16753-\\d+$"},
+    "player_id": {"type": "string", "pattern": "^P[0-9]+$"},
+    "version": {"type": "string"},
+    "scene_id": {"type": "string"},
+    "trace_id": {"type": "string"},
+    "trace_file": {"type": "string"},
+    "version_ref": {"type": "string", "pattern": "^game/releases\\.json#v"},
+    "scene_ref": {"type": "string", "pattern": "^game/scenes\\.json#s"},
+    "trace_outcome": {
+      "type": "object",
+      "required": ["final_status", "final_score", "turns", "operation_events"],
+      "properties": {
+        "final_status": {"enum": ["won", "lost", "running"]},
+        "final_score": {"type": "integer"},
+        "turns": {"type": "integer"},
+        "operation_events": {"type": "integer"}
+      }
+    },
+    "rating": {"type": "integer", "minimum": 1, "maximum": 5},
+    "verdict": {"enum": ["pass", "fail"]},
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "comment": {"type": "string"},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "severity", "title", "detail", "bug_repro_id"],
+        "properties": {
+          "id": {"type": "string"},
+          "type": {"enum": ["bug", "balance", "ux", "other"]},
+          "severity": {"enum": ["P0", "P1", "P2", "P3"]},
+          "title": {"type": "string"},
+          "detail": {"type": "string"},
+          "bug_repro_id": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

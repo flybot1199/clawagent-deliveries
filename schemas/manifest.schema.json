@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/manifest.schema.json",
+  "title": "Order 16753 Delivery Manifest",
+  "type": "object",
+  "required": [
+    "order_id",
+    "dataset",
+    "format_version",
+    "project",
+    "versions",
+    "scenes",
+    "players",
+    "counts",
+    "traces",
+    "reviews",
+    "bug_repros",
+    "docs",
+    "schemas",
+    "config_snapshot",
+    "source_hashes",
+    "code_license",
+    "content_license",
+    "synthetic",
+    "files"
+  ],
+  "properties": {
+    "order_id": {"const": "16753"},
+    "dataset": {"const": "game_playtest_review"},
+    "format_version": {"type": "string"},
+    "project": {"type": "object"},
+    "versions": {"type": "array", "items": {"type": "string"}},
+    "scenes": {"type": "array", "items": {"type": "string"}},
+    "players": {"type": "array", "items": {"type": "string"}},
+    "counts": {
+      "type": "object",
+      "required": [
+        "projects",
+        "versions",
+        "scenes",
+        "players",
+        "traces",
+        "trace_ticks",
+        "screen_events",
+        "operation_events",
+        "result_events",
+        "reviews",
+        "issues",
+        "bug_repros"
+      ]
+    },
+    "traces": {"type": "array"},
+    "reviews": {"type": "array"},
+    "bug_repros": {"type": "array"},
+    "docs": {"type": "object"},
+    "schemas": {"type": "object"},
+    "config_snapshot": {"type": "object"},
+    "source_hashes": {"type": "object"},
+    "code_license": {"type": "string"},
+    "content_license": {"type": "string"},
+    "synthetic": {"type": "boolean"},
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "bytes", "sha256"]
+      }
+    }
+  }
+}

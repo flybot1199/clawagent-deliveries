@@ -1,0 +1,591 @@
+{
+  "bug_repros": [
+    {
+      "bug_id": "BUG-07741-01",
+      "reproduced_on_declared_version": true,
+      "scene_id": "s02_market",
+      "status": "fixed",
+      "version": "v1.0.0"
+    },
+    {
+      "bug_id": "BUG-07741-02",
+      "reproduced_on_declared_version": true,
+      "scene_id": "s01_tutorial",
+      "status": "open",
+      "version": "v1.0.2"
+    }
+  ],
+  "code_license": "MIT",
+  "config_snapshot": {
+    "delivery_players": [
+      "P01",
+      "P02"
+    ],
+    "empty_tile": 0,
+    "energy_cap": 12,
+    "format_version": "1.0",
+    "grid_size": 5,
+    "max_turns": 24,
+    "noop_drain": 1,
+    "players": {
+      "P01": {
+        "noop_every": 5,
+        "strategy": "greedy"
+      },
+      "P02": {
+        "noop_every": 4,
+        "strategy": "reverse"
+      },
+      "P03": {
+        "noop_every": 3,
+        "strategy": "greedy"
+      },
+      "P04": {
+        "noop_every": 6,
+        "strategy": "reverse"
+      }
+    },
+    "reject_drain": 1,
+    "render_cell_px": 56,
+    "render_font_px": 14,
+    "render_header_px": 72,
+    "render_inset_px": 8,
+    "render_pad_px": 16,
+    "score_unit": 10,
+    "script_noop_every": 5,
+    "tick_rate_ms": 100,
+    "tile_levels": 3,
+    "viewer_host": "127.0.0.1",
+    "viewer_port": 18765
+  },
+  "content_license": "CC-BY-4.0",
+  "counts": {
+    "bug_repros": 2,
+    "issues": 3,
+    "operation_events": 275,
+    "players": 2,
+    "projects": 1,
+    "result_events": 275,
+    "reviews": 6,
+    "scenes": 4,
+    "screen_events": 295,
+    "trace_ticks": 275,
+    "traces": 20,
+    "versions": 3
+  },
+  "dataset": "game_playtest_review",
+  "dataset_title": "商业化上线项目·试玩评审",
+  "docs": {
+    "delivery_format": "docs/delivery_format.md",
+    "design_draft": "docs/design_draft.md",
+    "inventory": "docs/inventory.md",
+    "order_readme": "docs/orders/16753.md",
+    "provenance_and_license": "docs/provenance_and_license.md",
+    "version_history": "docs/version_history.md"
+  },
+  "files": [
+    {
+      "bytes": 842,
+      "path": "inventory.json",
+      "sha256": "3a0d41d84ea3a5f69bc81d7ca535fa670a659295966eeee1f271d0d179db918c"
+    },
+    {
+      "bytes": 3504,
+      "path": "reviews/bug_repros/BUG-07741-01.json",
+      "sha256": "998c585a45848b9c86afb1d4bc879e8d57eb6da9129b4f25fff8f2224c85fa8d"
+    },
+    {
+      "bytes": 2177,
+      "path": "reviews/bug_repros/BUG-07741-02.json",
+      "sha256": "5d4fc00ad1e78d0b8f406018513a42b09e56aa67a90f1b48161e8b3443568e2d"
+    },
+    {
+      "bytes": 4090,
+      "path": "reviews/reviews.jsonl",
+      "sha256": "a81aeacbc0292b23f2331ef6ad60c0221fed5fc9c08281ae7df60e89d7681acc"
+    },
+    {
+      "bytes": 9096,
+      "path": "traces/v1.0.0__s01_tutorial__P01.jsonl",
+      "sha256": "1c790b0b48b3641f91ebb3efb8f3387d58888a82e48d6c7869442b4d40db46d3"
+    },
+    {
+      "bytes": 11897,
+      "path": "traces/v1.0.0__s01_tutorial__P02.jsonl",
+      "sha256": "8f5f8ea36af3c4c39ab695035d1842a66fd398e09f81885bf72290e02772eb60"
+    },
+    {
+      "bytes": 13257,
+      "path": "traces/v1.0.0__s02_market__P01.jsonl",
+      "sha256": "e7e6f3714eb9a5fe454e206a726d1ada399f97787516a6d24692c5be3c44c1cf"
+    },
+    {
+      "bytes": 17462,
+      "path": "traces/v1.0.0__s02_market__P02.jsonl",
+      "sha256": "9809183cc09a164bb471d70afc1c61ac06cc3d4a80dece84cadd148b983f98ee"
+    },
+    {
+      "bytes": 21591,
+      "path": "traces/v1.0.0__s03_raid__P01.jsonl",
+      "sha256": "7aca56e8252e42ca0d9333572ef41d33dcc505fa8eaba3f86e7969d1976d1bbb"
+    },
+    {
+      "bytes": 29974,
+      "path": "traces/v1.0.0__s03_raid__P02.jsonl",
+      "sha256": "d8c6815788ff9188085876a8aee7d66f5e99a5a856d4cef67fc5a879d50cfd8c"
+    },
+    {
+      "bytes": 9097,
+      "path": "traces/v1.0.1__s01_tutorial__P01.jsonl",
+      "sha256": "f8356f0f06410067e18dc408df41d8d12ad1fc27f62a3232e96365cb0645a9c0"
+    },
+    {
+      "bytes": 11898,
+      "path": "traces/v1.0.1__s01_tutorial__P02.jsonl",
+      "sha256": "859ee6c326bb7aeb3281f86b959c615597f9ee9173f8daac7b8e18148535e5a3"
+    },
+    {
+      "bytes": 16077,
+      "path": "traces/v1.0.1__s02_market__P01.jsonl",
+      "sha256": "6b9f2a3c5899fccea8b3f83ad665df452d6f906fbc781c93765002bb257e3a57"
+    },
+    {
+      "bytes": 23100,
+      "path": "traces/v1.0.1__s02_market__P02.jsonl",
+      "sha256": "2758b37636837f244cf3529adad2f6cc0fe2c570ea237243c30aa75924e2f3a1"
+    },
+    {
+      "bytes": 29999,
+      "path": "traces/v1.0.1__s03_raid__P01.jsonl",
+      "sha256": "5925d1cae174a9b46febe44e814def6f2413388185e443a8e9e0ca2e1b48a54c"
+    },
+    {
+      "bytes": 35577,
+      "path": "traces/v1.0.1__s03_raid__P02.jsonl",
+      "sha256": "929bdb8ccd00f49b3c0170c12d8ab420b2564710afa38e7c9747c9266a19afd4"
+    },
+    {
+      "bytes": 9097,
+      "path": "traces/v1.0.2__s01_tutorial__P01.jsonl",
+      "sha256": "26c87e3771a583f4acc1da1420af329324d6d556ae8c9f6f7db1e3e33435f719"
+    },
+    {
+      "bytes": 11898,
+      "path": "traces/v1.0.2__s01_tutorial__P02.jsonl",
+      "sha256": "f5e6abcc3a3e81fbc7ab24bf1e8060dfb65292381ef2006c5a4d8fab351431ca"
+    },
+    {
+      "bytes": 16077,
+      "path": "traces/v1.0.2__s02_market__P01.jsonl",
+      "sha256": "aa9cc6887fbc3734fcf09a3eaed6b508718629a1364ed26fe861f2cfb20baa2b"
+    },
+    {
+      "bytes": 23100,
+      "path": "traces/v1.0.2__s02_market__P02.jsonl",
+      "sha256": "3e35ccde2b4a37f8f128f4ac946d0d06a79c397a558a2e0bf78012c93d4087a9"
+    },
+    {
+      "bytes": 29999,
+      "path": "traces/v1.0.2__s03_raid__P01.jsonl",
+      "sha256": "4d34a716d1279c1c506642e07ca0a5fbb4bbe3265e8bf0b7c0e46944efe18eec"
+    },
+    {
+      "bytes": 35577,
+      "path": "traces/v1.0.2__s03_raid__P02.jsonl",
+      "sha256": "1350f4f2b81b175ded1a6f442a30bd1aee6c131e377e65012833f3ca62f95c30"
+    },
+    {
+      "bytes": 35962,
+      "path": "traces/v1.0.2__s04_endgame__P01.jsonl",
+      "sha256": "f30a81d5bde6818ee88e17fd564f8102cd094b3e5699c6988d426b17e8bcdfee"
+    },
+    {
+      "bytes": 35946,
+      "path": "traces/v1.0.2__s04_endgame__P02.jsonl",
+      "sha256": "87336e8c6582a07c116f008c790bacf08b0c1e06a460aff96423674768181792"
+    }
+  ],
+  "format_version": "1.0",
+  "inventory": "inventory.json",
+  "order_id": "16753",
+  "players": [
+    "P01",
+    "P02"
+  ],
+  "project": {
+    "current_version": "v1.0.2",
+    "design_draft": "docs/design_draft.md",
+    "name": "星轨工坊 (Orbit Forge)",
+    "version_history": "docs/version_history.md"
+  },
+  "reviews": [
+    {
+      "player_id": "P02",
+      "rating": 5,
+      "review_id": "RV-16753-01",
+      "scene_id": "s01_tutorial",
+      "trace_id": "v1.0.2__s01_tutorial__P02",
+      "verdict": "pass",
+      "version": "v1.0.2"
+    },
+    {
+      "player_id": "P01",
+      "rating": 2,
+      "review_id": "RV-16753-02",
+      "scene_id": "s02_market",
+      "trace_id": "v1.0.0__s02_market__P01",
+      "verdict": "fail",
+      "version": "v1.0.0"
+    },
+    {
+      "player_id": "P01",
+      "rating": 4,
+      "review_id": "RV-16753-03",
+      "scene_id": "s02_market",
+      "trace_id": "v1.0.1__s02_market__P01",
+      "verdict": "pass",
+      "version": "v1.0.1"
+    },
+    {
+      "player_id": "P02",
+      "rating": 2,
+      "review_id": "RV-16753-04",
+      "scene_id": "s04_endgame",
+      "trace_id": "v1.0.2__s04_endgame__P02",
+      "verdict": "fail",
+      "version": "v1.0.2"
+    },
+    {
+      "player_id": "P01",
+      "rating": 3,
+      "review_id": "RV-16753-05",
+      "scene_id": "s01_tutorial",
+      "trace_id": "v1.0.2__s01_tutorial__P01",
+      "verdict": "fail",
+      "version": "v1.0.2"
+    },
+    {
+      "player_id": "P01",
+      "rating": 4,
+      "review_id": "RV-16753-06",
+      "scene_id": "s03_raid",
+      "trace_id": "v1.0.1__s03_raid__P01",
+      "verdict": "pass",
+      "version": "v1.0.1"
+    }
+  ],
+  "scenes": [
+    "s01_tutorial",
+    "s02_market",
+    "s03_raid",
+    "s04_endgame"
+  ],
+  "schemas": {
+    "bug_repro": "schemas/bug_repro.schema.json",
+    "manifest": "schemas/manifest.schema.json",
+    "playtrace": "schemas/playtrace.schema.json",
+    "review": "schemas/review.schema.json"
+  },
+  "source_hashes": {
+    "config/default.json": "54a9c760f07746fd9a2e530ba745068fe3522cf8062721551984568c45a86b60",
+    "game/__init__.py": "bbc930002877641d9617c7e8b41bb65b60a0b7efaf3a337d62596862758ab083",
+    "game/cli.py": "a0d274a9b5c10f5f7ea46be04c25dabbf52427080b53208aa64f6b8829eb693f",
+    "game/config.py": "8c8daf76f0f9d9e05bd25b3532c91138ecbddce8f1a5dce3ca5614b32f84ed53",
+    "game/engine.py": "34fba5136a391a8985b8d4841768f3a2144d38dfe0f0e0d5fe21225a03de01b3",
+    "game/recorder.py": "befb4928970553894c8124f658070475e6fac5c496c43202238d88bfd80eb7ea",
+    "game/releases.json": "72f45c4ea25767e0251ab331cc0243f66faf120b1f74b10614edc44c8b76a409",
+    "game/render.py": "9a60ba516d6b02fcb14147c2d54618a0432417be620db363a39ccb2a89245c17",
+    "game/repro.py": "ebfddaedfa003323aedc83b3b5c7a3a71f84c0453b894a443e1237eceb6f5c3d",
+    "game/scenes.json": "8feabd98c779a051fa8753412503b9263d03224aae9968c364ffd161b4f4346c",
+    "game/scenes.py": "1c800d90ef58282c2ba64865e02c6d6806aa5bf2b19054f1ce1d54bdb624ad18",
+    "game/scripts.py": "2d5fb92f793a898c466ae2bac6adb075a57b22d2a876cb99327c28e9a7fef1a8"
+  },
+  "synthetic": true,
+  "traces": [
+    {
+      "final_score": 120,
+      "final_status": "won",
+      "operation_events": 5,
+      "player_id": "P01",
+      "result_events": 5,
+      "scene_id": "s01_tutorial",
+      "screen_events": 6,
+      "ticks": 5,
+      "trace_file": "traces/v1.0.0__s01_tutorial__P01.jsonl",
+      "trace_id": "v1.0.0__s01_tutorial__P01",
+      "turns": 5,
+      "version": "v1.0.0"
+    },
+    {
+      "final_score": 140,
+      "final_status": "won",
+      "operation_events": 7,
+      "player_id": "P02",
+      "result_events": 7,
+      "scene_id": "s01_tutorial",
+      "screen_events": 8,
+      "ticks": 7,
+      "trace_file": "traces/v1.0.0__s01_tutorial__P02.jsonl",
+      "trace_id": "v1.0.0__s01_tutorial__P02",
+      "turns": 7,
+      "version": "v1.0.0"
+    },
+    {
+      "final_score": 240,
+      "final_status": "won",
+      "operation_events": 8,
+      "player_id": "P01",
+      "result_events": 8,
+      "scene_id": "s02_market",
+      "screen_events": 9,
+      "ticks": 8,
+      "trace_file": "traces/v1.0.0__s02_market__P01.jsonl",
+      "trace_id": "v1.0.0__s02_market__P01",
+      "turns": 8,
+      "version": "v1.0.0"
+    },
+    {
+      "final_score": 260,
+      "final_status": "won",
+      "operation_events": 11,
+      "player_id": "P02",
+      "result_events": 11,
+      "scene_id": "s02_market",
+      "screen_events": 12,
+      "ticks": 11,
+      "trace_file": "traces/v1.0.0__s02_market__P02.jsonl",
+      "trace_id": "v1.0.0__s02_market__P02",
+      "turns": 11,
+      "version": "v1.0.0"
+    },
+    {
+      "final_score": 390,
+      "final_status": "won",
+      "operation_events": 14,
+      "player_id": "P01",
+      "result_events": 14,
+      "scene_id": "s03_raid",
+      "screen_events": 15,
+      "ticks": 14,
+      "trace_file": "traces/v1.0.0__s03_raid__P01.jsonl",
+      "trace_id": "v1.0.0__s03_raid__P01",
+      "turns": 14,
+      "version": "v1.0.0"
+    },
+    {
+      "final_score": 400,
+      "final_status": "won",
+      "operation_events": 20,
+      "player_id": "P02",
+      "result_events": 20,
+      "scene_id": "s03_raid",
+      "screen_events": 21,
+      "ticks": 20,
+      "trace_file": "traces/v1.0.0__s03_raid__P02.jsonl",
+      "trace_id": "v1.0.0__s03_raid__P02",
+      "turns": 20,
+      "version": "v1.0.0"
+    },
+    {
+      "final_score": 120,
+      "final_status": "won",
+      "operation_events": 5,
+      "player_id": "P01",
+      "result_events": 5,
+      "scene_id": "s01_tutorial",
+      "screen_events": 6,
+      "ticks": 5,
+      "trace_file": "traces/v1.0.1__s01_tutorial__P01.jsonl",
+      "trace_id": "v1.0.1__s01_tutorial__P01",
+      "turns": 5,
+      "version": "v1.0.1"
+    },
+    {
+      "final_score": 140,
+      "final_status": "won",
+      "operation_events": 7,
+      "player_id": "P02",
+      "result_events": 7,
+      "scene_id": "s01_tutorial",
+      "screen_events": 8,
+      "ticks": 7,
+      "trace_file": "traces/v1.0.1__s01_tutorial__P02.jsonl",
+      "trace_id": "v1.0.1__s01_tutorial__P02",
+      "turns": 7,
+      "version": "v1.0.1"
+    },
+    {
+      "final_score": 240,
+      "final_status": "won",
+      "operation_events": 10,
+      "player_id": "P01",
+      "result_events": 10,
+      "scene_id": "s02_market",
+      "screen_events": 11,
+      "ticks": 10,
+      "trace_file": "traces/v1.0.1__s02_market__P01.jsonl",
+      "trace_id": "v1.0.1__s02_market__P01",
+      "turns": 10,
+      "version": "v1.0.1"
+    },
+    {
+      "final_score": 250,
+      "final_status": "won",
+      "operation_events": 15,
+      "player_id": "P02",
+      "result_events": 15,
+      "scene_id": "s02_market",
+      "screen_events": 16,
+      "ticks": 15,
+      "trace_file": "traces/v1.0.1__s02_market__P02.jsonl",
+      "trace_id": "v1.0.1__s02_market__P02",
+      "turns": 15,
+      "version": "v1.0.1"
+    },
+    {
+      "final_score": 360,
+      "final_status": "won",
+      "operation_events": 20,
+      "player_id": "P01",
+      "result_events": 20,
+      "scene_id": "s03_raid",
+      "screen_events": 21,
+      "ticks": 20,
+      "trace_file": "traces/v1.0.1__s03_raid__P01.jsonl",
+      "trace_id": "v1.0.1__s03_raid__P01",
+      "turns": 20,
+      "version": "v1.0.1"
+    },
+    {
+      "final_score": 320,
+      "final_status": "lost",
+      "operation_events": 24,
+      "player_id": "P02",
+      "result_events": 24,
+      "scene_id": "s03_raid",
+      "screen_events": 25,
+      "ticks": 24,
+      "trace_file": "traces/v1.0.1__s03_raid__P02.jsonl",
+      "trace_id": "v1.0.1__s03_raid__P02",
+      "turns": 24,
+      "version": "v1.0.1"
+    },
+    {
+      "final_score": 120,
+      "final_status": "won",
+      "operation_events": 5,
+      "player_id": "P01",
+      "result_events": 5,
+      "scene_id": "s01_tutorial",
+      "screen_events": 6,
+      "ticks": 5,
+      "trace_file": "traces/v1.0.2__s01_tutorial__P01.jsonl",
+      "trace_id": "v1.0.2__s01_tutorial__P01",
+      "turns": 5,
+      "version": "v1.0.2"
+    },
+    {
+      "final_score": 140,
+      "final_status": "won",
+      "operation_events": 7,
+      "player_id": "P02",
+      "result_events": 7,
+      "scene_id": "s01_tutorial",
+      "screen_events": 8,
+      "ticks": 7,
+      "trace_file": "traces/v1.0.2__s01_tutorial__P02.jsonl",
+      "trace_id": "v1.0.2__s01_tutorial__P02",
+      "turns": 7,
+      "version": "v1.0.2"
+    },
+    {
+      "final_score": 240,
+      "final_status": "won",
+      "operation_events": 10,
+      "player_id": "P01",
+      "result_events": 10,
+      "scene_id": "s02_market",
+      "screen_events": 11,
+      "ticks": 10,
+      "trace_file": "traces/v1.0.2__s02_market__P01.jsonl",
+      "trace_id": "v1.0.2__s02_market__P01",
+      "turns": 10,
+      "version": "v1.0.2"
+    },
+    {
+      "final_score": 250,
+      "final_status": "won",
+      "operation_events": 15,
+      "player_id": "P02",
+      "result_events": 15,
+      "scene_id": "s02_market",
+      "screen_events": 16,
+      "ticks": 15,
+      "trace_file": "traces/v1.0.2__s02_market__P02.jsonl",
+      "trace_id": "v1.0.2__s02_market__P02",
+      "turns": 15,
+      "version": "v1.0.2"
+    },
+    {
+      "final_score": 360,
+      "final_status": "won",
+      "operation_events": 20,
+      "player_id": "P01",
+      "result_events": 20,
+      "scene_id": "s03_raid",
+      "screen_events": 21,
+      "ticks": 20,
+      "trace_file": "traces/v1.0.2__s03_raid__P01.jsonl",
+      "trace_id": "v1.0.2__s03_raid__P01",
+      "turns": 20,
+      "version": "v1.0.2"
+    },
+    {
+      "final_score": 320,
+      "final_status": "lost",
+      "operation_events": 24,
+      "player_id": "P02",
+      "result_events": 24,
+      "scene_id": "s03_raid",
+      "screen_events": 25,
+      "ticks": 24,
+      "trace_file": "traces/v1.0.2__s03_raid__P02.jsonl",
+      "trace_id": "v1.0.2__s03_raid__P02",
+      "turns": 24,
+      "version": "v1.0.2"
+    },
+    {
+      "final_score": 480,
+      "final_status": "won",
+      "operation_events": 24,
+      "player_id": "P01",
+      "result_events": 24,
+      "scene_id": "s04_endgame",
+      "screen_events": 25,
+      "ticks": 24,
+      "trace_file": "traces/v1.0.2__s04_endgame__P01.jsonl",
+      "trace_id": "v1.0.2__s04_endgame__P01",
+      "turns": 24,
+      "version": "v1.0.2"
+    },
+    {
+      "final_score": 380,
+      "final_status": "lost",
+      "operation_events": 24,
+      "player_id": "P02",
+      "result_events": 24,
+      "scene_id": "s04_endgame",
+      "screen_events": 25,
+      "ticks": 24,
+      "trace_file": "traces/v1.0.2__s04_endgame__P02.jsonl",
+      "trace_id": "v1.0.2__s04_endgame__P02",
+      "turns": 24,
+      "version": "v1.0.2"
+    }
+  ],
+  "versions": [
+    "v1.0.0",
+    "v1.0.1",
+    "v1.0.2"
+  ]
+}

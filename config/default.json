@@ -1,0 +1,27 @@
+{
+  "format_version": "1.0",
+  "tick_rate_ms": 100,
+  "max_turns": 24,
+  "grid_size": 5,
+  "energy_cap": 12,
+  "score_unit": 10,
+  "tile_levels": 3,
+  "empty_tile": 0,
+  "noop_drain": 1,
+  "reject_drain": 1,
+  "script_noop_every": 5,
+  "viewer_host": "127.0.0.1",
+  "viewer_port": 18765,
+  "render_cell_px": 56,
+  "render_pad_px": 16,
+  "render_header_px": 72,
+  "render_font_px": 14,
+  "render_inset_px": 8,
+  "delivery_players": ["P01", "P02"],
+  "players": {
+    "P01": {"strategy": "greedy", "noop_every": 5},
+    "P02": {"strategy": "reverse", "noop_every": 4},
+    "P03": {"strategy": "greedy", "noop_every": 3},
+    "P04": {"strategy": "reverse", "noop_every": 6}
+  }
+}

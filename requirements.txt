@@ -1,0 +1,3 @@
+# Runtime: Python 3.12 standard library only (no third-party runtime dependencies).
+# Development/test dependency:
+pytest==9.2.0

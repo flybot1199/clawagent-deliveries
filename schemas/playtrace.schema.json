@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/playtrace.schema.json",
+  "title": "Order 16753 Playtrace JSONL",
+  "description": "Line 1 is a meta record; each following line is an event record. Each turn tick (>=1) has exactly three events with the same tick and ts_ms: operation, screen, result. Tick 0 is the boot screen event. ts_ms = tick * tick_rate_ms.",
+  "type": "object",
+  "oneOf": [
+    {
+      "properties": {
+        "record_type": {"const": "meta"},
+        "format_version": {"type": "string"},
+        "trace_id": {"type": "string"},
+        "version": {"type": "string"},
+        "scene_id": {"type": "string"},
+        "player_id": {"type": "string"},
+        "release_features": {"type": "object"},
+        "config": {"type": "object"},
+        "action_script": {"type": "array"},
+        "ticks": {"type": "integer", "minimum": 0},
+        "event_count": {"type": "integer", "minimum": 1},
+        "final_status": {"enum": ["running", "won", "lost"]},
+        "final_score": {"type": "integer", "minimum": 0},
+        "hash_algorithm": {"const": "sha256-chain"}
+      },
+      "required": [
+        "record_type",
+        "format_version",
+        "trace_id",
+        "version",
+        "scene_id",
+        "player_id",
+        "config",
+        "action_script",
+        "ticks",
+        "event_count",
+        "final_status",
+        "final_score",
+        "hash_algorithm"
+      ]
+    },
+    {
+      "properties": {
+        "record_type": {"const": "event"},
+        "seq": {"type": "integer", "minimum": 0},
+        "tick": {"type": "integer", "minimum": 0},
+        "ts_ms": {"type": "integer", "minimum": 0},
+        "kind": {"enum": ["operation", "screen", "result"]},
+        "version": {"type": "string"},
+        "scene_id": {"type": "string"},
+        "payload": {"type": "object"},
+        "prev_hash": {"type": "string"},
+        "hash": {"type": "string"}
+      },
+      "required": ["record_type", "seq", "tick", "ts_ms", "kind", "version", "scene_id", "payload", "prev_hash", "hash"]
+    }
+  ]
+}

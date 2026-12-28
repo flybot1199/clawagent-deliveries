@@ -1,0 +1,134 @@
+{
+  "bug_id": "BUG-07741-01",
+  "category": "数值/结算",
+  "evidence": {
+    "compare_version": "v1.0.1",
+    "compare_version_result": {
+      "bug_id": "BUG-07741-01",
+      "expected_gain_on_full_energy": 30,
+      "feature_legacy_full_energy_double": false,
+      "full_energy_step": {
+        "at_energy_cap": true,
+        "base_gain": 30,
+        "cell": 18,
+        "energy_before": 12,
+        "gain": 30,
+        "score_after": 90,
+        "score_before": 60,
+        "tile": 3,
+        "turn": 3
+      },
+      "observed_gain_on_full_energy": 30,
+      "reproduced": false,
+      "scene_id": "s02_market",
+      "steps": [
+        {
+          "at_energy_cap": false,
+          "base_gain": 30,
+          "cell": 23,
+          "energy_before": 10,
+          "gain": 30,
+          "score_after": 30,
+          "score_before": 0,
+          "tile": 3,
+          "turn": 1
+        },
+        {
+          "at_energy_cap": false,
+          "base_gain": 30,
+          "cell": 20,
+          "energy_before": 11,
+          "gain": 30,
+          "score_after": 60,
+          "score_before": 30,
+          "tile": 3,
+          "turn": 2
+        },
+        {
+          "at_energy_cap": true,
+          "base_gain": 30,
+          "cell": 18,
+          "energy_before": 12,
+          "gain": 30,
+          "score_after": 90,
+          "score_before": 60,
+          "tile": 3,
+          "turn": 3
+        }
+      ],
+      "version": "v1.0.1"
+    },
+    "declared_version_result": {
+      "bug_id": "BUG-07741-01",
+      "expected_gain_on_full_energy": 30,
+      "feature_legacy_full_energy_double": true,
+      "full_energy_step": {
+        "at_energy_cap": true,
+        "base_gain": 30,
+        "cell": 18,
+        "energy_before": 12,
+        "gain": 60,
+        "score_after": 120,
+        "score_before": 60,
+        "tile": 3,
+        "turn": 3
+      },
+      "observed_gain_on_full_energy": 60,
+      "reproduced": true,
+      "scene_id": "s02_market",
+      "steps": [
+        {
+          "at_energy_cap": false,
+          "base_gain": 30,
+          "cell": 23,
+          "energy_before": 10,
+          "gain": 30,
+          "score_after": 30,
+          "score_before": 0,
+          "tile": 3,
+          "turn": 1
+        },
+        {
+          "at_energy_cap": false,
+          "base_gain": 30,
+          "cell": 20,
+          "energy_before": 11,
+          "gain": 30,
+          "score_after": 60,
+          "score_before": 30,
+          "tile": 3,
+          "turn": 2
+        },
+        {
+          "at_energy_cap": true,
+          "base_gain": 30,
+          "cell": 18,
+          "energy_before": 12,
+          "gain": 60,
+          "score_after": 120,
+          "score_before": 60,
+          "tile": 3,
+          "turn": 3
+        }
+      ],
+      "version": "v1.0.0"
+    }
+  },
+  "expected": "满能量时采收得分应等于 tile × score_unit，不翻倍。",
+  "fixed_in": "v1.0.1",
+  "linked_review_ids": [
+    "RV-16753-02"
+  ],
+  "observed": "v1.0.0 中满能量采收实际得分为 2 × tile × score_unit；v1.0.1 起恢复为 1 倍。",
+  "planned_fix": null,
+  "repro_command": "python -m game.cli repro --func repro_bug_01 --version v1.0.0",
+  "repro_func": "repro_bug_01",
+  "reproduced_on_compare_version": false,
+  "reproduced_on_declared_version": true,
+  "scene_id": "s02_market",
+  "severity": "P1",
+  "status": "fixed",
+  "title": "满能量采收得分翻倍",
+  "verify_command": "python -m game.cli repro --func repro_bug_01 --version v1.0.1",
+  "version": "v1.0.0"
+}
