@@ -1,0 +1,30 @@
+{
+  "s01_tutorial": {
+    "title": "新手引导·晨星港",
+    "seed": 16753,
+    "initial_energy": 8,
+    "objective_score": 120,
+    "difficulty": "入门"
+  },
+  "s02_market": {
+    "title": "集市竞标·环星集",
+    "seed": 16754,
+    "initial_energy": 10,
+    "objective_score": 240,
+    "difficulty": "普通"
+  },
+  "s03_raid": {
+    "title": "突袭开采·碎星带",
+    "seed": 16755,
+    "initial_energy": 9,
+    "objective_score": 360,
+    "difficulty": "困难"
+  },
+  "s04_endgame": {
+    "title": "终局清算·深空熔炉",
+    "seed": 16756,
+    "initial_energy": 7,
+    "objective_score": 480,
+    "difficulty": "专家"
+  }
+}

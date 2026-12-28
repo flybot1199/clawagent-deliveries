@@ -1,0 +1,95 @@
+[
+  {
+    "review_id": "RV-16753-01",
+    "player_id": "P02",
+    "version": "v1.0.2",
+    "scene_id": "s01_tutorial",
+    "rating": 5,
+    "verdict": "pass",
+    "tags": ["新手引导", "节奏"],
+    "comment": "引导场景目标明确，24 回合内可完成；文本帧与 HUD 信息一致，未发现问题。",
+    "findings": []
+  },
+  {
+    "review_id": "RV-16753-02",
+    "player_id": "P01",
+    "version": "v1.0.0",
+    "scene_id": "s02_market",
+    "rating": 2,
+    "verdict": "fail",
+    "tags": ["结算", "满能量"],
+    "comment": "v1.0.0 集市竞标中能量达到上限后再采收，单次得分明显高于 tile × score_unit，影响排行榜公平性。",
+    "findings": [
+      {
+        "id": "ISS-16753-02",
+        "type": "bug",
+        "severity": "P1",
+        "title": "满能量采收得分翻倍",
+        "detail": "v1.0.0 中 energy >= energy_cap 时采收得分按 2 倍计入；v1.0.1 已修复为 1 倍。",
+        "bug_repro_id": "BUG-07741-01"
+      }
+    ]
+  },
+  {
+    "review_id": "RV-16753-03",
+    "player_id": "P01",
+    "version": "v1.0.1",
+    "scene_id": "s02_market",
+    "rating": 4,
+    "verdict": "pass",
+    "tags": ["回归验证", "结算"],
+    "comment": "v1.0.1 复测集市竞标，满能量采收得分恢复正常，结算与目标分数一致。",
+    "findings": []
+  },
+  {
+    "review_id": "RV-16753-04",
+    "player_id": "P02",
+    "version": "v1.0.2",
+    "scene_id": "s04_endgame",
+    "rating": 2,
+    "verdict": "fail",
+    "tags": ["终局", "难度曲线"],
+    "comment": "终局场景目标分数偏高：2 名模拟玩家中 1 名在第 24 回合压线 480 分达标，另 1 名 380 分未达标，建议下调目标或增加回合。",
+    "findings": [
+      {
+        "id": "ISS-16753-01",
+        "type": "balance",
+        "severity": "P2",
+        "title": "终局场景目标分数偏高",
+        "detail": "s04_endgame 目标分数 480、初始能量 7、回合上限 24，按当前棋盘产出难以在回合上限内达成。",
+        "bug_repro_id": null
+      }
+    ]
+  },
+  {
+    "review_id": "RV-16753-05",
+    "player_id": "P01",
+    "version": "v1.0.2",
+    "scene_id": "s01_tutorial",
+    "rating": 3,
+    "verdict": "fail",
+    "tags": ["操作反馈", "结算"],
+    "comment": "新手场景中误点越界格被拒绝，但回合并未停留且能量被扣除，操作反馈与规则不一致。",
+    "findings": [
+      {
+        "id": "ISS-16753-03",
+        "type": "bug",
+        "severity": "P2",
+        "title": "被拒绝的操作仍消耗回合并扣除能量",
+        "detail": "v1.0.2 中越界采收被拒绝，但 turn 增加 1 且 energy 减少 1；v1.0.0/v1.0.1 同样存在，计划 v1.0.3 修复。",
+        "bug_repro_id": "BUG-07741-02"
+      }
+    ]
+  },
+  {
+    "review_id": "RV-16753-06",
+    "player_id": "P01",
+    "version": "v1.0.1",
+    "scene_id": "s03_raid",
+    "rating": 4,
+    "verdict": "pass",
+    "tags": ["困难场景", "节奏"],
+    "comment": "突袭开采难度适中，能量管理与采收顺序有决策空间；未发现阻断问题。",
+    "findings": []
+  }
+]

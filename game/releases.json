@@ -1,0 +1,29 @@
+{
+  "v1.0.0": {
+    "released_at": "2026-11-10",
+    "scenes": ["s01_tutorial", "s02_market", "s03_raid"],
+    "features": {
+      "legacy_full_energy_double": true,
+      "reject_consumes_turn": true
+    },
+    "changelog": "首个商业化上线版本：新手引导、集市竞标、突袭开采三个场景。"
+  },
+  "v1.0.1": {
+    "released_at": "2026-11-28",
+    "scenes": ["s01_tutorial", "s02_market", "s03_raid"],
+    "features": {
+      "legacy_full_energy_double": false,
+      "reject_consumes_turn": true
+    },
+    "changelog": "修复 BUG-07741-01：满能量采收得分翻倍。"
+  },
+  "v1.0.2": {
+    "released_at": "2026-12-18",
+    "scenes": ["s01_tutorial", "s02_market", "s03_raid", "s04_endgame"],
+    "features": {
+      "legacy_full_energy_double": false,
+      "reject_consumes_turn": true
+    },
+    "changelog": "新增终局场景 s04_endgame；BUG-07741-02（拒绝操作仍消耗回合）待 v1.0.3 修复。"
+  }
+}
