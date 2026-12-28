@@ -1,0 +1,84 @@
+{
+  "config_version": "1.0.0",
+  "tick_rate_hz": 30,
+  "max_frames": 5400,
+  "max_waves": 10,
+  "base_hp": 100,
+  "leak_damage": 10,
+  "wave_gap_frames": 20,
+  "spawn_interval_frames": 5,
+  "wave_base_enemies": 3,
+  "enemy_hp_base": 16,
+  "enemy_hp_wave_growth": 6,
+  "enemy_hp_variance_percent_min": 90,
+  "enemy_hp_variance_percent_max": 110,
+  "score_per_kill": 10,
+  "gold_per_kill": 6,
+  "score_per_wave": 50,
+  "gold_per_wave": 25,
+  "grid_cols": 8,
+  "grid_rows": 6,
+  "cell_steps": 10,
+  "seed_default": 20260701,
+  "default_scene": "gate-01",
+  "env_overrides": {
+    "TD_TICK_RATE_HZ": "tick_rate_hz",
+    "TD_MAX_WAVES": "max_waves",
+    "TD_BASE_HP": "base_hp",
+    "TD_WAVE_GAP_FRAMES": "wave_gap_frames",
+    "TD_ENEMY_HP_BASE": "enemy_hp_base",
+    "TD_SPAWN_INTERVAL_FRAMES": "spawn_interval_frames"
+  },
+  "towers": {
+    "arrow": {
+      "cost": 50,
+      "damage": 12,
+      "range_steps": 55,
+      "cooldown_frames": 8,
+      "slow_percent": 0,
+      "slow_frames": 0
+    },
+    "cannon": {
+      "cost": 80,
+      "damage": 38,
+      "range_steps": 40,
+      "cooldown_frames": 20,
+      "slow_percent": 0,
+      "slow_frames": 0
+    },
+    "frost": {
+      "cost": 60,
+      "damage": 6,
+      "range_steps": 50,
+      "cooldown_frames": 12,
+      "slow_percent": 40,
+      "slow_frames": 40
+    }
+  },
+  "scenes": {
+    "gate-01": {
+      "title": "前哨闸口",
+      "path": [[0, 2], [7, 2], [7, 4], [0, 4]],
+      "starting_gold": 200,
+      "enemy_hp_percent": 100,
+      "wave_enemy_growth": 1,
+      "enemy_speed_steps_per_frame": 3
+    },
+    "crossroad-02": {
+      "title": "十字街口",
+      "path": [[0, 1], [5, 1], [5, 4], [7, 4], [7, 5], [1, 5]],
+      "starting_gold": 220,
+      "enemy_hp_percent": 125,
+      "wave_enemy_growth": 2,
+      "enemy_speed_steps_per_frame": 3
+    },
+    "core-03": {
+      "title": "核心防线",
+      "path": [[0, 0], [3, 0], [3, 3], [6, 3], [6, 5], [0, 5]],
+      "starting_gold": 260,
+      "enemy_hp_percent": 150,
+      "wave_enemy_growth": 2,
+      "enemy_speed_steps_per_frame": 3
+    }
+  }
+}
