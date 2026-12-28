@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>塔线防区 · 同构 HTML5 构建</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>塔线防区 Tower Line Defense <span class="tag">web-export（同构 HTML5 兜底运行环境）</span></h1>
+    <p class="hint">游玩：1/2/3 选塔（arrow/cannon/frost），点击网格建造；Q 退出；R 重开；空格暂停。回放：加载 trajectory/events.jsonl 逐帧对齐画面·操作·结果。</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>实时游玩</h2>
+      <div class="controls">
+        <label>场景 <select id="scene-select"></select></label>
+        <label>种子 <input id="seed-input" type="number" value="20260701"></label>
+        <button id="btn-start">开始 / 重开</button>
+        <button id="btn-pause">暂停</button>
+        <button id="btn-quit">退出(Q)</button>
+        <span id="tower-buttons">
+          <button data-tower="arrow">1 箭塔</button>
+          <button data-tower="cannon">2 炮塔</button>
+          <button data-tower="frost">3 冰塔</button>
+        </span>
+      </div>
+      <div class="status" id="live-status">未开始</div>
+    </section>
+
+    <section class="panel">
+      <h2>轨迹回放</h2>
+      <div class="controls">
+        <button id="btn-replay">加载回放</button>
+        <button id="btn-replay-play">播放 / 暂停</button>
+        <input id="replay-slider" type="range" min="0" max="0" value="0">
+        <span id="replay-info">未加载</span>
+      </div>
+    </section>
+
+    <canvas id="game-canvas" width="768" height="576"></canvas>
+    <pre id="frame-json" class="frame-json"></pre>
+  </main>
+
+  <script src="wave_logic.js"></script>
+  <script src="event_recorder.js"></script>
+  <script src="engine.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

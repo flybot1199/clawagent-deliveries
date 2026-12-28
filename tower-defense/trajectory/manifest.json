@@ -1,0 +1,24 @@
+{
+  "format": "MPC1",
+  "plan": "run-001",
+  "scene_name": "gate-01",
+  "seed": 20260701,
+  "version_sha": "a2bc8281c3d3",
+  "fps": 30,
+  "width": 192,
+  "height": 144,
+  "event_count": 707,
+  "frame_count": 707,
+  "mpc_header_frame_count": 707,
+  "mpc_frames_readable": 707,
+  "max_ts_diff_ms": 0,
+  "result_states": [
+    "running",
+    "victory",
+    "wave_cleared"
+  ],
+  "events_sha256": "7d7ddf11d57a170aad91589788144fdd434b1377dc20a72d7f4450f3de80373c",
+  "mpc_sha256": "f3b0065c642c2a7ad0bfa000fbedeedb9a4f2b6c6208139d8c06aeb03c5be859",
+  "mpc_bytes": 687805,
+  "events_bytes": 371251
+}
