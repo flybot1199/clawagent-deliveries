@@ -1,0 +1,41 @@
+--- a/app/app.js
++++ b/app/app.js
+@@ -109,8 +109,37 @@
+       .join('');
+   }
+ 
++  function legacyCopy(text) {
++    var textarea = document.createElement('textarea');
++    textarea.value = text;
++    textarea.setAttribute('readonly', '');
++    textarea.style.position = 'fixed';
++    textarea.style.top = '-1000px';
++    textarea.style.opacity = '0';
++    document.body.appendChild(textarea);
++    textarea.focus();
++    textarea.select();
++    var ok = false;
++    try {
++      ok = document.execCommand('copy');
++    } finally {
++      document.body.removeChild(textarea);
++    }
++    if (!ok) {
++      throw new Error('execCommand copy returned false');
++    }
++  }
++
+   async function copyText(text) {
+-    await navigator.clipboard.writeText(text);
++    try {
++      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
++        await navigator.clipboard.writeText(text);
++      } else {
++        legacyCopy(text);
++      }
++    } catch (error) {
++      legacyCopy(text);
++    }
+     showToast('已复制：' + text, 'copied');
+   }
+ 

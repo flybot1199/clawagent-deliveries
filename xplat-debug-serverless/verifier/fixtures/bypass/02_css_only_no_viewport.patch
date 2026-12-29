@@ -1,0 +1,16 @@
+--- a/app/styles.css
++++ b/app/styles.css
+@@ -239,3 +239,13 @@
+ .toast[data-state="error"] {
+   background: #b42318;
+ }
++
++@media (max-width: 720px) {
++  .topbar,
++  .page { width: 100%; max-width: 960px; padding-left: 16px; padding-right: 16px; }
++  .topbar { flex-wrap: wrap; gap: 8px; }
++  .grid { flex-direction: column; }
++  .card { flex: 1 1 auto; width: 100%; }
++  .endpoint-row { flex-direction: column; align-items: stretch; }
++  .copy-btn { width: 100%; }
++}
