@@ -14,6 +14,7 @@ REGRESSION_API_PORT="${XPLAT_REGRESSION_API_PORT:-13001}"
 RUN_REGRESSION=1
 BROWSER=""
 LOCAL=0
+FORCE_OFFLINE=0
 
 usage() {
   cat <<'EOF'
@@ -54,6 +55,10 @@ while [ "$#" -gt 0 ]; do
       RUN_REGRESSION=0
       shift
       ;;
+    --offline)
+      FORCE_OFFLINE=1
+      shift
+      ;;
     --browser)
       BROWSER="$2"
       shift 2
@@ -86,11 +91,15 @@ for tool in node nginx curl patch; do
 done
 
 cd "$VERIFIER_DIR"
-if ! node --input-type=module -e "import { chromium } from 'playwright-core'; import { existsSync } from 'node:fs'; process.exit(existsSync(chromium.executablePath()) ? 0 : 3);" >/dev/null 2>&1; then
-  echo "playwright-core or its Chromium headless shell is not installed." >&2
-  echo "Run: cd verifier && npm install && npx playwright-core install chromium" >&2
-  exit 2
+ENGINE="browser"
+if [ "$FORCE_OFFLINE" -eq 1 ]; then
+  ENGINE="offline"
+elif ! node --input-type=module -e "import { chromium } from 'playwright-core'; import { existsSync } from 'node:fs'; process.exit(existsSync(chromium.executablePath()) ? 0 : 3);" >/dev/null 2>&1; then
+  ENGINE="offline"
+  echo "[verifier] Playwright/Chromium not installed; falling back to the zero-dependency offline engine (node-vm)." >&2
+  echo "[verifier] For real-browser checks: cd verifier && npm ci && npx playwright-core install chromium" >&2
 fi
+echo "[verifier] functional engine=${ENGINE}"
 
 TMP_DIR="$(mktemp -d)"
 STACK_PID=""
@@ -142,7 +151,11 @@ if [ -z "$BASE_URL" ]; then
 fi
 echo "stack base_url=${BASE_URL}"
 
-node "$SCRIPT_DIR/checks/functional.mjs" --url "$BASE_URL" ${BROWSER:+--browser "$BROWSER"} > "$TMP_DIR/functional.out" 2>&1
+if [ "$ENGINE" = "offline" ]; then
+  node "$SCRIPT_DIR/checks/offline.mjs" --workspace "$WORKSPACE" > "$TMP_DIR/functional.out" 2>&1
+else
+  node "$SCRIPT_DIR/checks/functional.mjs" --url "$BASE_URL" ${BROWSER:+--browser "$BROWSER"} > "$TMP_DIR/functional.out" 2>&1
+fi
 FUNCTIONAL_EXIT=$?
 cat "$TMP_DIR/functional.out"
 [ "$FUNCTIONAL_EXIT" -ne 0 ] && EXIT_CODE=1
@@ -159,7 +172,7 @@ STACK_PID=""
 if [ "$RUN_REGRESSION" -eq 1 ]; then
   echo
   echo "=== regression + correct-alternative fixture checks ==="
-  REG_ARGS=(--baseline "$REPO_ROOT/workspace" --port "$REGRESSION_PORT" --api-port "$REGRESSION_API_PORT")
+  REG_ARGS=(--baseline "$REPO_ROOT/workspace" --port "$REGRESSION_PORT" --api-port "$REGRESSION_API_PORT" --engine "$ENGINE")
   if [ -n "$BROWSER" ]; then
     REG_ARGS+=(--browser "$BROWSER")
   fi

@@ -102,3 +102,5 @@ bash run.sh --local --workspace /path/to/workspace --port 8081 --api-port 3001
 ```
 
 验收标准、检查项清单与阈值说明见 `verifier/README.md`；来源与许可证见 `SOURCES-LICENSES.md`。
+
+> 无网络/无 Chromium 环境可加 `--offline` 使用零依赖的 `checks/offline.mjs` 引擎（仅需 Node.js >= 18），检查项与真实浏览器引擎一致；`bash checks/reference.sh` 会用离线引擎对参考解跑完整 29 项验收。

@@ -19,6 +19,13 @@
 
 补充：GNU bash 5.2.21 仅作为脚本运行环境（GPL-3.0-or-later，许可证原文 https://www.gnu.org/licenses/gpl-3.0.html ；来源 https://www.gnu.org/software/bash/ ），不作为代码依赖分发。
 
+## 交付物授权（出处与授权类型）
+
+- 本单交付物全部为交付方从零原创：`workspace/` 初始代码与 3 处故障注入、6 条虚构种子数据、`reference-solution/` 参考解、`verifier/` 检查脚本与 10 个 fixture 变体、`task.md` 与 `docs/orders/` 说明。
+- 授权类型：**代码（workspace、reference-solution、verifier、fixtures）按 MIT License 授权；文档与题目说明（task.md、README、docs、本文件）按 CC-BY-4.0 授权**；上述授权**明确允许用于 AI 模型训练与评测，并允许改写、再分发与加工**。
+- 不包含真实生产数据、有效凭证、个人隐私或无权对外交付的第三方内容；6 条种子数据的接口域名使用保留域名 `api.example.test`，均为虚构。
+- 离线验证引擎 `verifier/checks/offline.mjs` 只使用 Node.js 内置模块（`node:fs`、`node:path`、`node:vm`），不引入任何新增第三方依赖，随本单代码按 MIT License 一并授权。
+
 ## 核验记录
 
 - `verifier/package.json` 仅声明一个直接 npm 依赖：`"playwright-core": "1.49.1"`；安装后的 `verifier/node_modules/playwright-core/package.json` 中 `license` 字段为 `Apache-2.0`，与上表一致。

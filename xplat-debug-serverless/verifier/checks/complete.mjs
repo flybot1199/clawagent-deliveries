@@ -79,6 +79,8 @@ export function test_verifier_present(repoRoot) {
     'checks/recovery.sh',
     'checks/regression.sh',
     'checks/complete.mjs',
+    'checks/offline.mjs',
+    'checks/reference.sh',
     'lib/stack.mjs',
   ];
   const missing = checks.filter((rel) => !isNonEmptyFile(path.join(verifier, rel)));
@@ -86,9 +88,9 @@ export function test_verifier_present(repoRoot) {
   let correctCount = 0;
   try {
     bypassCount = readdirSync(path.join(verifier, 'fixtures', 'bypass'))
-      .filter((name) => name.endsWith('.patch')).length;
+      .filter((name) => name.endsWith('.patch') && !name.startsWith('._')).length;
     correctCount = readdirSync(path.join(verifier, 'fixtures', 'correct'))
-      .filter((name) => name.endsWith('.patch')).length;
+      .filter((name) => name.endsWith('.patch') && !name.startsWith('._')).length;
   } catch (error) {
     bypassCount = 0;
   }
@@ -104,6 +106,7 @@ export function test_verifier_checks_are_black_box(repoRoot) {
   const blackBoxFiles = [
     'checks/health.mjs',
     'checks/functional.mjs',
+    'checks/offline.mjs',
     'checks/recovery.sh',
     'lib/stack.mjs',
   ];

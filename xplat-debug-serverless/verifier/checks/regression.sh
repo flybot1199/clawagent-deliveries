@@ -9,6 +9,7 @@ PORT=18081
 API_PORT=13001
 BROWSER=""
 ONLY=""
+ENGINE="browser"
 
 while [ "$#" -gt 0 ]; do
   case "$1" in
@@ -26,6 +27,10 @@ while [ "$#" -gt 0 ]; do
       ;;
     --browser)
       BROWSER="$2"
+      shift 2
+      ;;
+    --engine)
+      ENGINE="$2"
       shift 2
       ;;
     --only)
@@ -79,9 +84,13 @@ run_variant() {
   local out_file="${variant_dir}/functional.out"
   local exit_code=0
   if [ -z "$apply_error" ]; then
-    node "$SCRIPT_DIR/functional.mjs" \
-      --workspace "$ws" --port "$PORT" --api-port "$API_PORT" \
-      ${BROWSER:+--browser "$BROWSER"} > "$out_file" 2>&1 || exit_code=$?
+    if [ "$ENGINE" = "offline" ]; then
+      node "$SCRIPT_DIR/offline.mjs" --workspace "$ws" > "$out_file" 2>&1 || exit_code=$?
+    else
+      node "$SCRIPT_DIR/functional.mjs" \
+        --workspace "$ws" --port "$PORT" --api-port "$API_PORT" \
+        ${BROWSER:+--browser "$BROWSER"} > "$out_file" 2>&1 || exit_code=$?
+    fi
   else
     echo "apply_error=${apply_error}" > "$out_file"
   fi
@@ -143,6 +152,9 @@ test_bypass_variants_detected() {
   local patch_file
   for patch_file in "$VERIFIER_DIR"/fixtures/bypass/*.patch; do
     [ -e "$patch_file" ] || continue
+    case "$(basename "$patch_file")" in
+      ._*) continue ;;
+    esac
     local name
     name="$(basename "$patch_file" .patch)"
     run_variant "bypass/${name}" "fail" "$patch_file"

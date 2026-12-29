@@ -11,7 +11,7 @@
 
 ```bash
 cd verifier
-npm install
+npm ci
 npx playwright-core install chromium
 bash run.sh --local                                   # 验证 ../workspace（预期 FAIL，exit 1）
 bash run.sh --local --workspace /tmp/ws-fixed         # 验证修复后的 workspace（预期 PASS，exit 0）
@@ -20,6 +20,15 @@ bash run.sh --local --skip-regression                 # 跳过 10 个 fixture �
 node checks/functional.mjs --workspace ../workspace   # 单独跑 functional（自动起停 8081/3001）
 bash checks/recovery.sh --base-url http://127.0.0.1:8081 --threshold 2500
 bash checks/regression.sh                       # 以 ../workspace 为 pristine 基线（--baseline 可指定）
+```
+
+**离线复现（零 npm 依赖、无需 Chromium、无需联网）**：`checks/offline.mjs` 是一个只用 Node.js ≥18 内置模块的等价 functional 引擎——内置 CSS 级联求值器在 375px/1280px 求 `width/max-width/flex-direction/display/grid-template-columns`，并用 `node:vm` + 最小 DOM shim 执行真实的 `app/app.js`，派发 `touchstart`/`click`/`pointerenter`/`pointerleave` 事件并记录 `execCommand('copy')`、选区文本、clipboard 写入与 `#toast[data-state]` 证据。输出与 `functional.mjs` 相同的 10 个 `functional.*` 检查 ID；`run.sh` 在检测不到 `playwright-core`/Chromium（或显式 `--offline`）时自动切换到这个引擎，所以同一套命令在完全离线的评审机上也能复现全部 29 项检查。
+
+```bash
+bash run.sh --local --offline                         # 离线引擎跑 ../workspace（预期 4 passed, 6 failed；exit 1）
+bash checks/reference.sh                              # 参考解离线全量验收（预期 29 passed, 0 failed；exit 0）
+bash checks/regression.sh --engine offline            # 离线引擎跑 10 个 fixture 变体（预期 10 passed, 0 failed）
+node checks/offline.mjs --workspace /path/to/ws       # 单独跑离线 functional
 ```
 
 `run.sh` 退出码：`0` 全部通过；`1` 存在失败检查或 regression 自检失败；`2` 环境/启动错误。
@@ -68,7 +77,7 @@ bash checks/regression.sh                       # 以 ../workspace 为 pristine 
 
 ### 4. packaging（独立 summary，7 项）
 
-`checks/complete.mjs` 校验交付物完整性：`task.md`、`workspace/`、`reference-solution/` 3 个 patch、`verifier/` 及 8+1 个 fixture、verifier 黑盒性（`health/functional/recovery/lib/stack` 不引用 `reference-solution`）、`SOURCES-LICENSES.md` 至少 6 行且每行含 HTTP 许可证链接、`packaging.no_hardcoded_runtime_config`（扫描 `dev-server.mjs`/`app.js`/nginx 模板/recovery.sh/lib/stack.mjs：端口与阈值来自环境变量、CLI 参数或模板占位符，无硬编码）。
+`checks/complete.mjs` 校验交付物完整性：`task.md`、`workspace/`、`reference-solution/` 3 个 patch、`verifier/`（含 `checks/offline.mjs`、`checks/reference.sh`）及 8+1 个 fixture、verifier 黑盒性（`health/functional/offline/recovery/lib/stack` 不引用 `reference-solution`）、`SOURCES-LICENSES.md` 至少 6 行且每行含 HTTP 许可证链接、`packaging.no_hardcoded_runtime_config`（扫描 `dev-server.mjs`/`app.js`/nginx 模板/recovery.sh/lib/stack.mjs：端口与阈值来自环境变量、CLI 参数或模板占位符，无硬编码）。
 
 ## 回归自检与正确实现多样性（regression.sh，10 个变体）
 
