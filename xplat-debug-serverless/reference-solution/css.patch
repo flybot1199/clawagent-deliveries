@@ -1,0 +1,53 @@
+--- a/app/index.html
++++ b/app/index.html
+@@ -2,6 +2,7 @@
+ <html lang="zh-CN">
+ <head>
+   <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>Serverless 函数服务目录</title>
+   <link rel="stylesheet" href="/styles.css">
+ </head>
+--- a/app/styles.css
++++ b/app/styles.css
+@@ -239,3 +239,40 @@
+ .toast[data-state="error"] {
+   background: #b42318;
+ }
++
++@media (max-width: 720px) {
++  .topbar,
++  .page {
++    width: 100%;
++    max-width: 960px;
++    padding-left: 16px;
++    padding-right: 16px;
++  }
++
++  .topbar {
++    flex-wrap: wrap;
++    gap: 8px;
++  }
++
++  .hero h1 {
++    font-size: 22px;
++  }
++
++  .grid {
++    flex-direction: column;
++  }
++
++  .card {
++    flex: 1 1 auto;
++    width: 100%;
++  }
++
++  .endpoint-row {
++    flex-direction: column;
++    align-items: stretch;
++  }
++
++  .copy-btn {
++    width: 100%;
++  }
++}

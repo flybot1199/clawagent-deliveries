@@ -1,0 +1,31 @@
+--- a/app/app.js
++++ b/app/app.js
+@@ -38,16 +38,22 @@
+     menuRoot.dataset.open = state.menuOpen ? 'true' : 'false';
+   }
+ 
+-  // 桌面端悬停展开菜单
+-  menuRoot.addEventListener('pointerenter', function (event) {
+-    if (event.pointerType === 'mouse') {
+-      setMenuOpen(true);
++  // 统一用点击切换菜单（鼠标、触屏与键盘 Enter/Space 都会触发 click）
++  menuToggle.addEventListener('click', function (event) {
++    event.stopPropagation();
++    setMenuOpen(!state.menuOpen);
++  });
++
++  document.addEventListener('click', function (event) {
++    if (state.menuOpen && !menuRoot.contains(event.target)) {
++      setMenuOpen(false);
+     }
+   });
+ 
+-  menuRoot.addEventListener('pointerleave', function (event) {
+-    if (event.pointerType === 'mouse') {
++  document.addEventListener('keydown', function (event) {
++    if (event.key === 'Escape' && state.menuOpen) {
+       setMenuOpen(false);
++      menuToggle.focus();
+     }
+   });
+ 

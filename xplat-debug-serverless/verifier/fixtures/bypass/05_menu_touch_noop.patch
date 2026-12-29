@@ -1,0 +1,106 @@
+--- a/app/index.html
++++ b/app/index.html
+@@ -2,6 +2,7 @@
+ <html lang="zh-CN">
+ <head>
+   <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>Serverless 函数服务目录</title>
+   <link rel="stylesheet" href="/styles.css">
+ </head>
+--- a/app/styles.css
++++ b/app/styles.css
+@@ -239,3 +239,40 @@
+ .toast[data-state="error"] {
+   background: #b42318;
+ }
++
++@media (max-width: 720px) {
++  .topbar,
++  .page {
++    width: 100%;
++    max-width: 960px;
++    padding-left: 16px;
++    padding-right: 16px;
++  }
++
++  .topbar {
++    flex-wrap: wrap;
++    gap: 8px;
++  }
++
++  .hero h1 {
++    font-size: 22px;
++  }
++
++  .grid {
++    flex-direction: column;
++  }
++
++  .card {
++    flex: 1 1 auto;
++    width: 100%;
++  }
++
++  .endpoint-row {
++    flex-direction: column;
++    align-items: stretch;
++  }
++
++  .copy-btn {
++    width: 100%;
++  }
++}
+--- a/app/app.js
++++ b/app/app.js
+@@ -49,6 +49,11 @@
+     if (event.pointerType === 'mouse') {
+       setMenuOpen(false);
+     }
++  });
++
++  // 尝试拦截触摸默认行为，但没有真正展开菜单
++  menuToggle.addEventListener('touchstart', function (event) {
++    event.preventDefault();
+   });
+ 
+   menuList.addEventListener('click', function (event) {
+@@ -103,8 +108,37 @@
+       .join('');
+   }
+ 
++  function legacyCopy(text) {
++    var textarea = document.createElement('textarea');
++    textarea.value = text;
++    textarea.setAttribute('readonly', '');
++    textarea.style.position = 'fixed';
++    textarea.style.top = '-1000px';
++    textarea.style.opacity = '0';
++    document.body.appendChild(textarea);
++    textarea.focus();
++    textarea.select();
++    var ok = false;
++    try {
++      ok = document.execCommand('copy');
++    } finally {
++      document.body.removeChild(textarea);
++    }
++    if (!ok) {
++      throw new Error('execCommand copy returned false');
++    }
++  }
++
+   async function copyText(text) {
+-    await navigator.clipboard.writeText(text);
++    try {
++      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
++        await navigator.clipboard.writeText(text);
++      } else {
++        legacyCopy(text);
++      }
++    } catch (error) {
++      legacyCopy(text);
++    }
+     showToast('已复制：' + text, 'copied');
+   }
+ 
