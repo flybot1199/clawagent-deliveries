@@ -13,7 +13,7 @@
 | 工具/测试 | Python 3.12.3（标准库 unittest / json / zlib / ast；无第三方 pip 依赖）；Node v18.19.1 |
 | ORM / 数据库 | 无（文件型 JSON / JSONL，无数据库、无网络、无外部账号） |
 | 运行平台 | Linux 6.8.0-100-generic x86_64（证据环境） |
-| 构建机偏差 | 构建机无 `godot` / `ffmpeg` 可执行文件：按投标兜底方案以 `web-export/` + 逐帧 PNG 序列核验；校验项 `godot_project` 自动降级为静态结构校验，检测到 godot 时自动切换为 `godot --headless --path . --quit-after 3` |
+| 实测运行 | Godot 4.3 本机实跑：`godot --headless --path ./deepspace-guard --quit-after 3` 退出码 0（0.25s）；`validate_delivery.py` → `godot_project: passed (godot_headless)`；`ffmpeg` 缺失时以 `trajectory/frames/*.png` + manifest 时间戳核验 |
 
 ## 目录树
 
