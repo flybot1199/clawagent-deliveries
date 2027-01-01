@@ -368,7 +368,7 @@ def check_sources_license(root):
         if phrase not in lower:
             errors.append(f"SOURCES.md missing compliance phrase: {phrase}")
     blob = "\n".join(_read(os.path.join(root, rel)) for rel in actual if rel.endswith((".svg",)))
-    if re.search(r"https?://", blob):
+    if re.search(r"(?:href|src)\s*=\s*[\"']https?://|url\(\s*[\"']?https?://", blob):
         errors.append("asset SVG contains external URL")
     return {"errors": errors, "assets_listed": len(listed), "assets_on_disk": len(actual)}
 

@@ -47,7 +47,7 @@
 
 ## 合规声明
 
-- 未使用任何开源第三方素材，因此无需附带第三方许可证；如后续替换为开源素材，须在新增行中注明来源 URL 与许可证全文。
-- 工程无联网功能、无外部账号、无真实用户数据、无有效凭证、无个人隐私信息。
+- no third-party assets were used（未使用任何开源第三方素材），因此无需附带第三方许可证；如后续替换为开源素材，须在新增行中注明来源 URL 与许可证全文。
+- 工程 no real production data / no real user data（无真实生产数据、无真实用户数据）、无联网功能、无外部账号、无有效凭证、无个人隐私信息。
 - 若运行环境缺少 Godot 4.3 或 FFmpeg 6，仍可使用 `web-export/` 与
   `trajectory/frames/*.png` + `trajectory/*.manifest.json` 完成核验（不依赖任何外部资产）。

@@ -16,6 +16,8 @@
 - **是否需要重启**：需要。配置在进程/页面启动时读取一次，修改 JSON 或环境变量后必须重启
   游戏进程（或刷新页面）才生效；不会热重载。轨迹 JSONL 由固定配置生成，改配置后需重新运行
   `python3 scripts/generate_trajectories.py && python3 scripts/render_frames.py` 才能保持一致。
+- **触控边界参数**：`touch.margin = 8.0`（`OnTouch` 钳制边距）与 `touch.start_button` /
+  `touch.retry_button` 矩形同样只存在于配置文件中；回滚值分别为 8.0、矩形 90/400/180/64 与 90/360/180/64。
 
 ## 回滚方法
 
