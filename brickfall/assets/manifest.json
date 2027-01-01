@@ -1,0 +1,193 @@
+{
+  "asset_seed": 20261014,
+  "generator": "scripts/gen_assets.py",
+  "license": "proprietary",
+  "notice": "All assets are procedurally generated or authored for this project; no third-party content or real personal data.",
+  "assets": [
+    {
+      "path": "assets/png/background.png",
+      "type": "png",
+      "bytes": 751,
+      "sha256": "e63d7527e7f5acdb09e36ac0f796f3108442ba3ab1aa602d048435f12730fc55",
+      "license": "proprietary",
+      "source": "procedural-original",
+      "generator": "scripts/gen_assets.py",
+      "asset_seed": 20261014,
+      "width": 180,
+      "height": 320
+    },
+    {
+      "path": "assets/png/ball.png",
+      "type": "png",
+      "bytes": 172,
+      "sha256": "c205adaa3c31f973d5cf1ec6f1b587682ddb718023b3912af9e0bfaf9b85ab43",
+      "license": "proprietary",
+      "source": "procedural-original",
+      "generator": "scripts/gen_assets.py",
+      "asset_seed": 20261014,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "path": "assets/png/brick_blue.png",
+      "type": "png",
+      "bytes": 158,
+      "sha256": "61ebe6b01effb13a00ba05b078dac2aa57c5bb606c69dd6e753798f1023de173",
+      "license": "proprietary",
+      "source": "procedural-original",
+      "generator": "scripts/gen_assets.py",
+      "asset_seed": 20261014,
+      "width": 38,
+      "height": 18
+    },
+    {
+      "path": "assets/png/brick_green.png",
+      "type": "png",
+      "bytes": 158,
+      "sha256": "989723d247fce1c393ba2cc7ff4bb26b5ed2c85bab63d11da1e66e48ad21ec64",
+      "license": "proprietary",
+      "source": "procedural-original",
+      "generator": "scripts/gen_assets.py",
+      "asset_seed": 20261014,
+      "width": 38,
+      "height": 18
+    },
+    {
+      "path": "assets/png/brick_orange.png",
+      "type": "png",
+      "bytes": 158,
+      "sha256": "3717017847ecab69add8c1fe3a4f665fc3a2d4eb7d7c363d3fbfce5e3e5c8703",
+      "license": "proprietary",
+      "source": "procedural-original",
+      "generator": "scripts/gen_assets.py",
+      "asset_seed": 20261014,
+      "width": 38,
+      "height": 18
+    },
+    {
+      "path": "assets/png/brick_purple.png",
+      "type": "png",
+      "bytes": 158,
+      "sha256": "8f8062ff46692f17375197fec02cb19ccfbd7c0f7e5cea6484d08b69617bbeff",
+      "license": "proprietary",
+      "source": "procedural-original",
+      "generator": "scripts/gen_assets.py",
+      "asset_seed": 20261014,
+      "width": 38,
+      "height": 18
+    },
+    {
+      "path": "assets/png/brick_red.png",
+      "type": "png",
+      "bytes": 158,
+      "sha256": "69c37f57165eac792ac8d2161fbc0ad9d61360bb6e5172f458da58c1677d699e",
+      "license": "proprietary",
+      "source": "procedural-original",
+      "generator": "scripts/gen_assets.py",
+      "asset_seed": 20261014,
+      "width": 38,
+      "height": 18
+    },
+    {
+      "path": "assets/png/paddle.png",
+      "type": "png",
+      "bytes": 154,
+      "sha256": "e00062092845a0be9c53603ea43f7a036a07152cf784854e003649735b71b3a1",
+      "license": "proprietary",
+      "source": "procedural-original",
+      "generator": "scripts/gen_assets.py",
+      "asset_seed": 20261014,
+      "width": 72,
+      "height": 12
+    },
+    {
+      "path": "assets/png/particle_shard.png",
+      "type": "png",
+      "bytes": 151,
+      "sha256": "2e799162dac0e2112bcb2799c30474b4f9a7f872c138d0a82e4760a58a96d1b0",
+      "license": "proprietary",
+      "source": "procedural-original",
+      "generator": "scripts/gen_assets.py",
+      "asset_seed": 20261014,
+      "width": 8,
+      "height": 8
+    },
+    {
+      "path": "assets/png/ui_panel.png",
+      "type": "png",
+      "bytes": 234,
+      "sha256": "0e751a917de63e79b2e9b89d100c9e55845b12cfc60ff62884cc3dbac56f0eb0",
+      "license": "proprietary",
+      "source": "procedural-original",
+      "generator": "scripts/gen_assets.py",
+      "asset_seed": 20261014,
+      "width": 180,
+      "height": 64
+    },
+    {
+      "path": "assets/wav/sfx_bounce_paddle.wav",
+      "type": "wav",
+      "bytes": 5336,
+      "sha256": "80b7dcb916e816ee66b2949f77062de6cfd1f82b9d3d49658d1333d2044d6dae",
+      "license": "proprietary",
+      "source": "procedural-original",
+      "generator": "scripts/gen_assets.py",
+      "asset_seed": 20261014,
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16
+    },
+    {
+      "path": "assets/wav/sfx_hit_brick.wav",
+      "type": "wav",
+      "bytes": 7100,
+      "sha256": "20005ac78a3e09ab07cd61a5b7ab0380ad1cba0d878225997828b126f5d8bbba",
+      "license": "proprietary",
+      "source": "procedural-original",
+      "generator": "scripts/gen_assets.py",
+      "asset_seed": 20261014,
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16
+    },
+    {
+      "path": "assets/wav/sfx_lose.wav",
+      "type": "wav",
+      "bytes": 15478,
+      "sha256": "c81596af258ee26e6e8645eb4715c25581ce9fb054f675ca131cb3170894f8d4",
+      "license": "proprietary",
+      "source": "procedural-original",
+      "generator": "scripts/gen_assets.py",
+      "asset_seed": 20261014,
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16
+    },
+    {
+      "path": "assets/svg/icon_pause.svg",
+      "type": "svg",
+      "bytes": 255,
+      "sha256": "8cfafa9abdfb9bf815c5e17f707d2a800f03e54a9455e9e52c1031b5d2597e32",
+      "license": "proprietary",
+      "source": "procedural-original",
+      "generator": "scripts/gen_assets.py",
+      "asset_seed": 20261014
+    },
+    {
+      "path": "assets/svg/icon_restart.svg",
+      "type": "svg",
+      "bytes": 284,
+      "sha256": "25a4dae9cb576ed39345f5828205defcf960e96d05a2aff2325cabdcd80ff8ff",
+      "license": "proprietary",
+      "source": "procedural-original",
+      "generator": "scripts/gen_assets.py",
+      "asset_seed": 20261014
+    }
+  ],
+  "counts": {
+    "png": 10,
+    "wav": 3,
+    "svg": 2
+  },
+  "total": 15
+}
