@@ -1,0 +1,16 @@
+{
+  "run_id": "run-002",
+  "class": "defeat",
+  "seed": 7601,
+  "expected_results": [
+    "defeat"
+  ],
+  "events": [
+    {
+      "frame": 4,
+      "type": "tap",
+      "x": 180.0,
+      "y": 432.0
+    }
+  ]
+}

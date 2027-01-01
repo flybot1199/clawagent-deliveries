@@ -1,0 +1,31 @@
+{
+  "runs": [
+    {
+      "run_id": "run-001",
+      "class": "clear",
+      "frames": 310,
+      "final_scene": "end",
+      "final_result_state": "victory",
+      "final_expected": "victory",
+      "events": 86
+    },
+    {
+      "run_id": "run-002",
+      "class": "defeat",
+      "frames": 194,
+      "final_scene": "end",
+      "final_result_state": "defeat",
+      "final_expected": "defeat",
+      "events": 1
+    },
+    {
+      "run_id": "run-003",
+      "class": "retry",
+      "frames": 498,
+      "final_scene": "end",
+      "final_result_state": "victory",
+      "final_expected": "victory",
+      "events": 87
+    }
+  ]
+}
