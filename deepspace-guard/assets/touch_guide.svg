@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640">
+  <rect width="360" height="640" fill="#080a18"/>
+  <rect x="8" y="8" width="344" height="624" fill="none" stroke="#465078" stroke-width="2"/>
+  <circle cx="180" cy="560" r="18" fill="#50dcff" opacity="0.85"/>
+  <circle cx="250" cy="470" r="24" fill="none" stroke="#ffdc5a" stroke-width="3" stroke-dasharray="6 4"/>
+  <circle cx="250" cy="470" r="6" fill="#ffdc5a"/>
+  <line x1="186" y1="548" x2="242" y2="480" stroke="#ffdc5a" stroke-width="3"/>
+  <text x="180" y="40" fill="#e6eeff" font-family="sans-serif" font-size="18" text-anchor="middle">TOUCH / DRAG MAPS TO PLAYER TARGET</text>
+  <text x="180" y="600" fill="#aab4d4" font-family="sans-serif" font-size="16" text-anchor="middle">touch (x, y) -&gt; OnTouch(pos)</text>
+</svg>

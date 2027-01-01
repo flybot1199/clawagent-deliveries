@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.import
+deepspace-guard/.godot/
+deepspace-guard/builds/

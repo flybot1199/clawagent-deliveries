@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#080a18">
+  <title>Deep Space Guard</title>
+  <style>
+    html, body { margin: 0; padding: 0; background: #03040a; height: 100%; overflow: hidden; }
+    body { display: flex; align-items: center; justify-content: center; font-family: sans-serif; }
+    #game { display: block; width: min(100vw, calc(100vh * 360 / 640)); height: auto; aspect-ratio: 360 / 640; touch-action: none; background: #080a18; }
+    #error { position: fixed; left: 12px; right: 12px; top: 12px; color: #ff8080; font-size: 14px; display: none; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <canvas id="game" width="360" height="640" aria-label="Deep Space Guard game canvas"></canvas>
+  <div id="error"></div>
+  <script src="prng.js"></script>
+  <script src="game.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

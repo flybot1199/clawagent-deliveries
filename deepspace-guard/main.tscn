@@ -1,0 +1,21 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/menu.tscn" id="2_menu"]
+[ext_resource type="PackedScene" path="res://scenes/boss.tscn" id="3_boss"]
+[ext_resource type="PackedScene" path="res://scenes/end.tscn" id="4_end"]
+[ext_resource type="Script" path="res://scripts/touch_input.gd" id="5_touch"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="Menu" parent="." instance=ExtResource("2_menu")]
+
+[node name="BossLayer" parent="." instance=ExtResource("3_boss")]
+visible = false
+
+[node name="EndScreen" parent="." instance=ExtResource("4_end")]
+visible = false
+
+[node name="TouchInput" type="Node" parent="."]
+script = ExtResource("5_touch")
