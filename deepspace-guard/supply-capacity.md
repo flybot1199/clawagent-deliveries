@@ -18,3 +18,19 @@
 - **本单 1 套**：本次仅交付 1 套完整工程（源码、18 个自研素材、10 个版本提交与 tag、设计草案、
   3 条轨迹、评审记录、结构与格式说明、来源授权清单）。
 - **覆盖 4 类验收**：验收标准 1~4 分别对应本仓库文件与测试（见 `README.md` 的验收标准对照表）。
+
+## 本单真实产出清单（实测数字，支撑可供量口径）
+
+本单已交付 1 套的实测产出如下（每条都有复核命令；数字由本机实跑得到）：
+
+- GDScript 源码：**11 个 .gd 文件**（`ls deepspace-guard/scripts/*.gd | wc -l` → `11`）
+- 自研素材：**18 个**（12 PNG + 4 WAV + 2 SVG；`ls deepspace-guard/assets | wc -l` → `18`）
+- 版本提交与 tag：**10 个版本**（`git tag -l | wc -l` → `10`，`v0.1.0`..`v1.0.0`）
+- 游玩轨迹：**3 条**（`wc -l deepspace-guard/trajectory/run-00*.jsonl` → `310 / 194 / 498`，合计 `1002` 帧）
+- 逐帧 PNG：**1002 张** 90×160（`find deepspace-guard/trajectory -name '*.png' | wc -l` → `1002`）
+- 试玩评审：**6 条** RV-001..RV-006（`validate_delivery.py` → `review_binding: passed (entries=6, git=True)`）
+- 自动化测试：**18 个**（`python3 -m unittest discover -s tests -t . -v` → `Ran 18 tests in 0.919s` / `OK`）
+- 交付校验项：**7 项**（`python3 scripts/validate_delivery.py --root ./deepspace-guard --strict` → `7 passed in 0.05s`）
+
+月供 6 套的依据：单套 2 天（含 2 轮修订）× 2 人并行 × 每月 20 个工作日 → 6 套/月，
+余量用于素材授权复核；以上数字为本单 1 套已真实产出的清单。
