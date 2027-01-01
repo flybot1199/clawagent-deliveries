@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "game_id": "deepspace-guard",
+    "game_version": "1.0.0",
+    "orientation": "portrait",
+    "engine": "Godot 4.3 (GDScript) + HTML5 canvas fallback"
+  },
+  "playfield": {
+    "width": 360,
+    "height": 640
+  },
+  "timing": {
+    "fps": 60,
+    "max_frames": 900,
+    "end_hold_frames": 6
+  },
+  "player": {
+    "start_x": 180,
+    "start_y": 560,
+    "speed": 480.0,
+    "radius": 8.0,
+    "hit_radius": 8.0,
+    "max_hp": 5,
+    "hit_invuln_frames": 2
+  },
+  "touch": {
+    "start_button": {"x": 90, "y": 400, "w": 180, "h": 64},
+    "retry_button": {"x": 90, "y": 360, "w": 180, "h": 64},
+    "margin": 8.0
+  },
+  "session": {
+    "wave_frames": 80,
+    "clear_frames": 300,
+    "boss_start_wave": 3
+  },
+  "waves": {
+    "base_count": 3,
+    "count_step": 1,
+    "spawn_spacing": 18.0,
+    "aimed_modulo": 1,
+    "aim_jitter": 10.0
+  },
+  "bullet": {
+    "radius": 6.0,
+    "speed": 330.0,
+    "boss_speed_multiplier": 1.15,
+    "damage": 1,
+    "drift": 0.0
+  },
+  "score": {
+    "survive_per_frame": 1,
+    "clear_bonus": 500,
+    "hit_penalty": 25
+  },
+  "rng": {
+    "algorithm": "mulberry32",
+    "seed_default": 7601
+  },
+  "trajectory": {
+    "ts_tolerance_ms": 33,
+    "float_decimals": 3
+  },
+  "env_overrides": {
+    "DSG_PLAYER_SPEED": "player.speed",
+    "DSG_HIT_RADIUS": "player.hit_radius",
+    "DSG_MAX_HP": "player.max_hp",
+    "DSG_HIT_INVULN_FRAMES": "player.hit_invuln_frames",
+    "DSG_BULLET_SPEED": "bullet.speed",
+    "DSG_BOSS_SPEED_MULTIPLIER": "bullet.boss_speed_multiplier",
+    "DSG_WAVE_FRAMES": "session.wave_frames",
+    "DSG_CLEAR_FRAMES": "session.clear_frames",
+    "DSG_BOSS_START_WAVE": "session.boss_start_wave",
+    "DSG_MAX_FRAMES": "timing.max_frames"
+  },
+  "hardcode_guard": {
+    "scan_files": [
+      "scripts/ref_engine.py",
+      "deepspace-guard/web-export/game.js",
+      "deepspace-guard/scripts/game_engine.gd",
+      "deepspace-guard/scripts/spawner.gd",
+      "deepspace-guard/scripts/session.gd"
+    ],
+    "distinctive_values": [360, 640, 560, 480, 330, 80, 300, 180, 64, 500, 400, 24, 25, 18]
+  }
+}
