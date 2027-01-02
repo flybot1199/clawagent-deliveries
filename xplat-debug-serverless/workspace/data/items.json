@@ -1,0 +1,62 @@
+[
+  {
+    "id": "fn-inventory-sync",
+    "name": "库存同步函数",
+    "category": "compute",
+    "runtime": "Node.js 20.x",
+    "region": "ap-southeast-1",
+    "memoryMb": 256,
+    "endpoint": "https://api.example.test/fn/inventory-sync",
+    "description": "监听订单队列变更并批量回写库存快照。"
+  },
+  {
+    "id": "fn-order-settle",
+    "name": "订单结算函数",
+    "category": "compute",
+    "runtime": "Node.js 20.x",
+    "region": "ap-southeast-1",
+    "memoryMb": 512,
+    "endpoint": "https://api.example.test/fn/order-settle",
+    "description": "定时汇总当日订单并生成结算明细。"
+  },
+  {
+    "id": "gw-catalog",
+    "name": "商品目录网关",
+    "category": "gateway",
+    "runtime": "HTTP API",
+    "region": "ap-southeast-1",
+    "memoryMb": 128,
+    "endpoint": "https://api.example.test/gw/catalog",
+    "description": "对外暴露只读商品目录查询接口。"
+  },
+  {
+    "id": "gw-checkout",
+    "name": "下单网关",
+    "category": "gateway",
+    "runtime": "HTTP API",
+    "region": "ap-southeast-1",
+    "memoryMb": 128,
+    "endpoint": "https://api.example.test/gw/checkout",
+    "description": "聚合购物车校验与创建订单请求。"
+  },
+  {
+    "id": "fn-export-csv",
+    "name": "报表导出函数",
+    "category": "storage",
+    "runtime": "Node.js 20.x",
+    "region": "ap-southeast-1",
+    "memoryMb": 384,
+    "endpoint": "https://api.example.test/storage/export-csv",
+    "description": "对象存储新增报表文件时生成下载链接。"
+  },
+  {
+    "id": "fn-audit-archive",
+    "name": "审计归档函数",
+    "category": "storage",
+    "runtime": "Node.js 20.x",
+    "region": "ap-southeast-1",
+    "memoryMb": 256,
+    "endpoint": "https://api.example.test/storage/audit-archive",
+    "description": "将过期审计日志转存到低频存储桶。"
+  }
+]

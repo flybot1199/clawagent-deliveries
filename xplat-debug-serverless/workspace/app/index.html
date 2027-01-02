@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>Serverless 函数服务目录</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">☁ Serverless 函数服务目录</div>
+    <nav class="menu-root" id="menuRoot" aria-label="分类筛选">
+      <button class="menu-toggle" id="menuToggle" type="button" aria-haspopup="true" aria-expanded="false">筛选 ▾</button>
+      <ul class="menu-list" id="menuList" role="menu" hidden>
+        <li><button type="button" role="menuitem" data-filter="all">全部</button></li>
+        <li><button type="button" role="menuitem" data-filter="compute">计算函数</button></li>
+        <li><button type="button" role="menuitem" data-filter="gateway">API 网关</button></li>
+        <li><button type="button" role="menuitem" data-filter="storage">存储触发器</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <h1>函数服务目录</h1>
+      <p class="subtitle">
+        共 <span id="itemCount">0</span> 个已部署函数 · 数据来自
+        <code>GET /api/items</code>
+      </p>
+    </section>
+
+    <section class="grid" id="grid" aria-live="polite"></section>
+    <p class="empty" id="emptyState" hidden>没有匹配的函数。</p>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" data-state="idle"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

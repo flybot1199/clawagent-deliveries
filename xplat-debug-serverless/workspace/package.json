@@ -1,0 +1,16 @@
+{
+  "name": "xplat-debug-serverless-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Serverless function catalog demo workspace (cross-platform adaptation task)",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node dev-server.mjs",
+    "stack:start": "bash scripts/start.sh",
+    "stack:stop": "bash scripts/stop.sh",
+    "test": "node --test test/"
+  }
+}

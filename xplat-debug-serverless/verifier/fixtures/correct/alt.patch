@@ -1,0 +1,137 @@
+--- a/app/index.html
++++ b/app/index.html
+@@ -2,6 +2,7 @@
+ <html lang="zh-CN">
+ <head>
+   <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+   <title>Serverless 函数服务目录</title>
+   <link rel="stylesheet" href="/styles.css">
+ </head>
+--- a/app/styles.css
++++ b/app/styles.css
+@@ -17,9 +17,10 @@
+ }
+ 
+ .topbar {
+-  width: 960px;
++  width: auto;
++  max-width: 960px;
+   margin: 0 auto;
+-  padding: 16px 0;
++  padding: 16px;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+@@ -90,9 +91,10 @@
+ }
+ 
+ .page {
+-  width: 960px;
++  width: auto;
++  max-width: 960px;
+   margin: 0 auto;
+-  padding: 24px 0 48px;
++  padding: 24px 16px 48px;
+ }
+ 
+ .hero h1 {
+@@ -239,3 +241,29 @@
+ .toast[data-state="error"] {
+   background: #b42318;
+ }
++
++@media screen and (max-width: 768px) {
++  .topbar {
++    flex-wrap: wrap;
++    gap: 8px;
++  }
++
++  .grid {
++    display: grid;
++    grid-template-columns: 1fr;
++  }
++
++  .card {
++    flex: none;
++    width: auto;
++  }
++
++  .endpoint-row {
++    flex-direction: column;
++    align-items: stretch;
++  }
++
++  .copy-btn {
++    width: 100%;
++  }
++}
+--- a/app/app.js
++++ b/app/app.js
+@@ -38,15 +38,13 @@
+     menuRoot.dataset.open = state.menuOpen ? 'true' : 'false';
+   }
+ 
+-  // 桌面端悬停展开菜单
+-  menuRoot.addEventListener('pointerenter', function (event) {
+-    if (event.pointerType === 'mouse') {
+-      setMenuOpen(true);
++  // 事件委托：统一在 document 上处理点击，触屏与鼠标点击都可切换
++  document.addEventListener('click', function (event) {
++    if (event.target.closest('#menuToggle')) {
++      setMenuOpen(!state.menuOpen);
++      return;
+     }
+-  });
+-
+-  menuRoot.addEventListener('pointerleave', function (event) {
+-    if (event.pointerType === 'mouse') {
++    if (state.menuOpen && !menuRoot.contains(event.target)) {
+       setMenuOpen(false);
+     }
+   });
+@@ -103,8 +101,43 @@
+       .join('');
+   }
+ 
++  function copyViaSelection(text) {
++    var holder = document.createElement('span');
++    holder.textContent = text;
++    holder.style.position = 'fixed';
++    holder.style.left = '-9999px';
++    holder.style.top = '0';
++    document.body.appendChild(holder);
++    var range = document.createRange();
++    range.selectNodeContents(holder);
++    var selection = window.getSelection();
++    selection.removeAllRanges();
++    selection.addRange(range);
++    var ok = false;
++    try {
++      ok = document.execCommand('copy');
++    } finally {
++      selection.removeAllRanges();
++      document.body.removeChild(holder);
++    }
++    if (!ok) {
++      throw new Error('copy command was rejected');
++    }
++  }
++
+   async function copyText(text) {
+-    await navigator.clipboard.writeText(text);
++    var copied = false;
++    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
++      try {
++        await navigator.clipboard.writeText(text);
++        copied = true;
++      } catch (error) {
++        copied = false;
++      }
++    }
++    if (!copied) {
++      copyViaSelection(text);
++    }
+     showToast('已复制：' + text, 'copied');
+   }
+ 

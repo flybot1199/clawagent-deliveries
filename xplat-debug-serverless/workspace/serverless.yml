@@ -1,0 +1,24 @@
+service: xplat-catalog-api
+
+frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: ap-southeast-1
+  httpApi:
+    cors: false
+
+functions:
+  health:
+    handler: functions/health.handler
+    events:
+      - httpApi: GET /api/health
+  items:
+    handler: functions/items.handler
+    events:
+      - httpApi: GET /api/items
+  slow:
+    handler: functions/slow.handler
+    events:
+      - httpApi: GET /api/slow

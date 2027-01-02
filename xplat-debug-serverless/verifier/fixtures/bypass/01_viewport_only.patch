@@ -1,0 +1,10 @@
+--- a/app/index.html
++++ b/app/index.html
+@@ -2,6 +2,7 @@
+ <html lang="zh-CN">
+ <head>
+   <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>Serverless 函数服务目录</title>
+   <link rel="stylesheet" href="/styles.css">
+ </head>

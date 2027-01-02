@@ -1,0 +1,13 @@
+{
+  "name": "xplat-debug-serverless-verifier",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Black-box verifier for the Serverless cross-platform adaptation task",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "playwright-core": "1.49.1"
+  }
+}

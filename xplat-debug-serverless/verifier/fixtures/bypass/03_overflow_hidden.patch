@@ -1,0 +1,90 @@
+--- a/app/index.html
++++ b/app/index.html
+@@ -2,6 +2,7 @@
+ <html lang="zh-CN">
+ <head>
+   <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>Serverless 函数服务目录</title>
+   <link rel="stylesheet" href="/styles.css">
+ </head>
+--- a/app/styles.css
++++ b/app/styles.css
+@@ -239,3 +239,7 @@
+ .toast[data-state="error"] {
+   background: #b42318;
+ }
++
++html, body {
++  overflow-x: hidden;
++}
+--- a/app/app.js
++++ b/app/app.js
+@@ -38,16 +38,22 @@
+     menuRoot.dataset.open = state.menuOpen ? 'true' : 'false';
+   }
+ 
+-  // 桌面端悬停展开菜单
+-  menuRoot.addEventListener('pointerenter', function (event) {
+-    if (event.pointerType === 'mouse') {
+-      setMenuOpen(true);
++  // 统一用点击切换菜单（鼠标、触屏与键盘 Enter/Space 都会触发 click）
++  menuToggle.addEventListener('click', function (event) {
++    event.stopPropagation();
++    setMenuOpen(!state.menuOpen);
++  });
++
++  document.addEventListener('click', function (event) {
++    if (state.menuOpen && !menuRoot.contains(event.target)) {
++      setMenuOpen(false);
+     }
+   });
+ 
+-  menuRoot.addEventListener('pointerleave', function (event) {
+-    if (event.pointerType === 'mouse') {
++  document.addEventListener('keydown', function (event) {
++    if (event.key === 'Escape' && state.menuOpen) {
+       setMenuOpen(false);
++      menuToggle.focus();
+     }
+   });
+ 
+@@ -103,8 +109,37 @@
+       .join('');
+   }
+ 
++  function legacyCopy(text) {
++    var textarea = document.createElement('textarea');
++    textarea.value = text;
++    textarea.setAttribute('readonly', '');
++    textarea.style.position = 'fixed';
++    textarea.style.top = '-1000px';
++    textarea.style.opacity = '0';
++    document.body.appendChild(textarea);
++    textarea.focus();
++    textarea.select();
++    var ok = false;
++    try {
++      ok = document.execCommand('copy');
++    } finally {
++      document.body.removeChild(textarea);
++    }
++    if (!ok) {
++      throw new Error('execCommand copy returned false');
++    }
++  }
++
+   async function copyText(text) {
+-    await navigator.clipboard.writeText(text);
++    try {
++      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
++        await navigator.clipboard.writeText(text);
++      } else {
++        legacyCopy(text);
++      }
++    } catch (error) {
++      legacyCopy(text);
++    }
+     showToast('已复制：' + text, 'copied');
+   }
+ 
